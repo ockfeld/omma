@@ -12,6 +12,7 @@ Static archive journal and personal writing repository by Också Stewart (ockfel
     ├── background.gif
     ├── favicon.ico
     ├── graphic.gif
+    ├── mangapunksai.gif
     └── MS-Gothic.woff2
 ```
 
@@ -21,7 +22,8 @@ Static archive journal and personal writing repository by Också Stewart (ockfel
 * `assets/background.gif`: Repeating page background texture.
 * `assets/favicon.ico`: Site favicon.
 * `assets/graphic.gif`: Sidebar emblem graphic.
-* `assets/MS-Gothic.woff2`: Webfont used for header typography.
+* `assets/mangapunksai.gif`: Animated roamer sprite displayed across the viewport when MS Gothic mode is enabled.
+* `assets/MS-Gothic.woff2`: Webfont used for header typography and optional full-page MS Gothic toggle mode.
 
 ## Related Links
 
