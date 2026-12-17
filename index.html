@@ -218,8 +218,8 @@
       position: fixed;
       top: 0;
       left: 0;
-      width: 64px;
-      height: auto;
+      width: 25px;
+      height: 27px;
       z-index: 999;
       pointer-events: none;
       user-select: none;
@@ -436,7 +436,7 @@
   </style>
 </head>
 <body>
-  <img id="mangapunksai-roamer" class="mangapunksai-roamer" src="assets/mangapunksai.gif" alt="" aria-hidden="true">
+  <img id="mangapunksai-roamer" class="mangapunksai-roamer" src="assets/mangapunksai.gif" width="25" height="27" alt="" aria-hidden="true">
 
   <div class="zine-layout">
     <aside class="left-sidebar" aria-label="Site Navigation and Notes">
@@ -798,6 +798,9 @@ Pour enfin t&#x27;aimer à mon tour...</p>
       var roamer = document.getElementById("mangapunksai-roamer");
       if (!btn) return;
 
+      var ROAMER_WIDTH = 25;
+      var ROAMER_HEIGHT = 27;
+
       var prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       var rafId = null;
       var lastTime = null;
@@ -809,10 +812,8 @@ Pour enfin t&#x27;aimer à mon tour...</p>
 
       function clampToViewport() {
         if (!roamer) return;
-        var spriteW = roamer.offsetWidth || 64;
-        var spriteH = roamer.offsetHeight || 64;
-        var maxX = Math.max(0, window.innerWidth - spriteW);
-        var maxY = Math.max(0, window.innerHeight - spriteH);
+        var maxX = Math.max(0, window.innerWidth - ROAMER_WIDTH);
+        var maxY = Math.max(0, window.innerHeight - ROAMER_HEIGHT);
 
         if (x > maxX) {
           x = maxX;
@@ -844,10 +845,8 @@ Pour enfin t&#x27;aimer à mon tour...</p>
         var dt = Math.min((timestamp - lastTime) / 1000, 0.05);
         lastTime = timestamp;
 
-        var spriteW = roamer.offsetWidth || 64;
-        var spriteH = roamer.offsetHeight || 64;
-        var maxX = Math.max(0, window.innerWidth - spriteW);
-        var maxY = Math.max(0, window.innerHeight - spriteH);
+        var maxX = Math.max(0, window.innerWidth - ROAMER_WIDTH);
+        var maxY = Math.max(0, window.innerHeight - ROAMER_HEIGHT);
 
         flutterPhase += dt * 7.5;
         var flutterOffset = Math.sin(flutterPhase) * 6;
