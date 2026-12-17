@@ -227,12 +227,12 @@
       image-rendering: pixelated;
     }
 
-    body.use-ms-gothic .mangapunksai-roamer {
+    body.roamer-active .mangapunksai-roamer {
       display: block;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      body.use-ms-gothic .mangapunksai-roamer {
+      body.roamer-active .mangapunksai-roamer {
         display: none;
       }
     }
@@ -436,7 +436,7 @@
     }
   </style>
 </head>
-<body>
+<body class="use-ms-gothic">
   <img id="mangapunksai-roamer" class="mangapunksai-roamer" src="assets/mangapunksai.gif" width="25" height="27" alt="" aria-hidden="true">
 
   <div class="zine-layout">
@@ -470,7 +470,8 @@
       <header class="issue-header">
         <div class="issue-header-row">
           <p class="issue-line">December 2026 ~ Archive Edition ~ ömma stjärna, min älskade</p>
-          <button type="button" id="font-toggle" class="font-toggle-btn" aria-pressed="false">ms gothic</button>
+          <button type="button" id="font-toggle" class="font-toggle-btn active" aria-pressed="true">ms gothic</button>
+          <button type="button" id="roamer-toggle" class="font-toggle-btn" aria-pressed="false">roamer off</button>
         </div>
       </header>
 
@@ -795,14 +796,16 @@ Pour enfin t&#x27;aimer à mon tour...</p>
 
   <script>
     (function () {
-      var btn = document.getElementById("font-toggle");
+      var fontBtn = document.getElementById("font-toggle");
+      var roamerBtn = document.getElementById("roamer-toggle");
       var roamer = document.getElementById("mangapunksai-roamer");
-      if (!btn) return;
+      if (!fontBtn) return;
 
       var ROAMER_WIDTH = 25;
       var ROAMER_HEIGHT = 27;
 
       var prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var roamerEnabled = false;
       var rafId = null;
       var lastTime = null;
       var x = 40;
@@ -834,7 +837,7 @@ Pour enfin t&#x27;aimer à mon tour...</p>
       }
 
       function stepRoamer(timestamp) {
-        if (!roamer || !document.body.classList.contains("use-ms-gothic") || prefersReducedMotion) {
+        if (!roamer || !roamerEnabled || prefersReducedMotion) {
           rafId = null;
           lastTime = null;
           return;
@@ -883,8 +886,17 @@ Pour enfin t&#x27;aimer à mon tour...</p>
       }
 
       function syncRoamer(enabled) {
+        roamerEnabled = Boolean(enabled);
+        document.body.classList.toggle("roamer-active", roamerEnabled);
+
+        if (roamerBtn) {
+          roamerBtn.classList.toggle("active", roamerEnabled);
+          roamerBtn.setAttribute("aria-pressed", roamerEnabled ? "true" : "false");
+          roamerBtn.textContent = roamerEnabled ? "roamer on" : "roamer off";
+        }
+
         if (!roamer) return;
-        if (enabled && !prefersReducedMotion) {
+        if (roamerEnabled && !prefersReducedMotion) {
           clampToViewport();
           if (rafId === null) {
             lastTime = null;
@@ -897,18 +909,25 @@ Pour enfin t&#x27;aimer à mon tour...</p>
         }
       }
 
-      btn.addEventListener("click", function () {
+      fontBtn.addEventListener("click", function () {
         var enabled = document.body.classList.toggle("use-ms-gothic");
-        btn.classList.toggle("active", enabled);
-        btn.setAttribute("aria-pressed", enabled ? "true" : "false");
-        syncRoamer(enabled);
+        fontBtn.classList.toggle("active", enabled);
+        fontBtn.setAttribute("aria-pressed", enabled ? "true" : "false");
       });
 
+      if (roamerBtn) {
+        roamerBtn.addEventListener("click", function () {
+          syncRoamer(!roamerEnabled);
+        });
+      }
+
       window.addEventListener("resize", function () {
-        if (document.body.classList.contains("use-ms-gothic")) {
+        if (roamerEnabled) {
           clampToViewport();
         }
       });
+
+      syncRoamer(false);
     })();
   </script>
 </body>
