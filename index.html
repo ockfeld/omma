@@ -182,6 +182,57 @@
       margin: 0;
     }
 
+    .poem-swap-stage {
+      position: relative;
+      max-width: 100%;
+    }
+
+    .poem-wrapper {
+      display: inline-block;
+      max-width: 100%;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.25s ease, visibility 0s linear 0s;
+    }
+
+    .poem-wrapper.is-fading-out {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+      visibility: hidden;
+    }
+
+    .poem-wrapper.is-hidden {
+      display: none;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .poem-wrapper.is-entering {
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      visibility: visible;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0s linear 0s;
+    }
+
+    .poem-wrapper.is-entering.is-fading-in {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .poem-wrapper,
+      .poem-wrapper.is-fading-out,
+      .poem-wrapper.is-entering,
+      .poem-wrapper.is-entering.is-fading-in {
+        transition: none !important;
+      }
+    }
+
     body.use-ms-gothic,
     body.use-ms-gothic * {
       font-family: "MS Gothic", "ＭＳ ゴシック", "OckfeldMSGothic", monospace !important;
@@ -352,11 +403,6 @@
 
     .entry-content p {
       margin: 0 0 12px 0;
-    }
-
-    .poem-wrapper {
-      display: inline-block;
-      max-width: 100%;
     }
 
     .poem-subhead {
@@ -556,58 +602,60 @@
             </div>
             <p class="entry-dateline">Posted by ockfeld @ October 12, 2026</p>
             <div class="entry-content" data-slot="entry-01" id="poem-01">
-              <div class="poem-wrapper" data-lang="fr">
-                <h4 class="poem-subhead poem-date">15 September 2026</h4>
-                <br>
-                <p class="poem-stanza">À la lisière du jour, où le ciel s&#x27;endort,<br>
+              <div class="poem-swap-stage">
+                <div class="poem-wrapper" data-lang="fr">
+                  <h4 class="poem-subhead poem-date">15 September 2026</h4>
+                  <br>
+                  <p class="poem-stanza">À la lisière du jour, où le ciel s&#x27;endort,<br>
 Le Soleil dépose sa couronne d&#x27;or<br>
 Tandis que la lueur de la Lune vient éclore,<br>
 Un dernier murmure danse entre ces deux règnes encore...</p>
-                <p class="poem-stanza">Ô tendre Astre d&#x27;ombre,<br>
+                  <p class="poem-stanza">Ô tendre Astre d&#x27;ombre,<br>
 Combien d&#x27;aurores encore avant de goûter à ton étreinte ?<br>
 Je brûle chaque jour afin de guetter ton empreinte.</p>
-                <p class="poem-stanza">Moi qui embrase le monde, donnant la vie,<br>
+                  <p class="poem-stanza">Moi qui embrase le monde, donnant la vie,<br>
 Reste prisonnier de cet ouroboros, mourant d&#x27;envie...</p>
-                <p class="poem-stanza">D&#x27;effleurer ta clarté sereine de plus près,<br>
+                  <p class="poem-stanza">D&#x27;effleurer ta clarté sereine de plus près,<br>
 Et de m&#x27;enivrer de ta douce vénusté.</p>
-                <p class="poem-stanza">Est-ce une futile chimère d&#x27;espérer notre rencontre ?<br>
+                  <p class="poem-stanza">Est-ce une futile chimère d&#x27;espérer notre rencontre ?<br>
 De garder foi malgré le destin qui va à notre encontre...</p>
-                <p class="poem-stanza">Ô cher Astre d&#x27;or, toi que mon regard à l&#x27;horizon implore,<br>
+                  <p class="poem-stanza">Ô cher Astre d&#x27;or, toi que mon regard à l&#x27;horizon implore,<br>
 Ne maudis pas la loi qui scelle notre sort,<br>
 Car mon amour transcende le ciel et son accord.</p>
-                <p class="poem-stanza">Je ne suis que le miroir de ta lumière,<br>
+                  <p class="poem-stanza">Je ne suis que le miroir de ta lumière,<br>
 Mais je demeurerai ta gardienne première.</p>
-                <p class="poem-stanza">Alors calme tes feux sacrés et repose ton cœur,<br>
+                  <p class="poem-stanza">Alors calme tes feux sacrés et repose ton cœur,<br>
 Car le ciel garde en secret notre instant de bonheur...</p>
-                <p class="poem-stanza">L&#x27;ombre douce d&#x27;une éclipse reste à venir,<br>
+                  <p class="poem-stanza">L&#x27;ombre douce d&#x27;une éclipse reste à venir,<br>
 Où nos âmes célestes, errantes, pourront enfin s&#x27;unir...</p>
-              </div>
+                </div>
 
-              <div class="poem-wrapper" data-lang="en" hidden>
-                <h4 class="poem-subhead poem-date">15 September 2026</h4>
-                <br>
-                <p class="poem-stanza">At the edge of day, where the sky falls asleep,<br>
+                <div class="poem-wrapper is-hidden" data-lang="en">
+                  <h4 class="poem-subhead poem-date">15 September 2026</h4>
+                  <br>
+                  <p class="poem-stanza">At the edge of day, where the sky falls asleep,<br>
 The Sun lays down his crown of gold,<br>
 While the glow of the Moon begins to unfold,<br>
 A final whisper dances between these two realms once more...</p>
-                <p class="poem-stanza">Oh tender Star of Shadow,<br>
+                  <p class="poem-stanza">Oh tender Star of Shadow,<br>
 How many dawns must pass before tasting your embrace?<br>
 I burn each day merely to seek your trace.</p>
-                <p class="poem-stanza">I, who set the world ablaze to give it life,<br>
+                  <p class="poem-stanza">I, who set the world ablaze to give it life,<br>
 Remain a prisoner of this ouroboros, dying with desire...</p>
-                <p class="poem-stanza">To graze your serene clarity from up close,<br>
+                  <p class="poem-stanza">To graze your serene clarity from up close,<br>
 And to grow drunk on your gentle grace.</p>
-                <p class="poem-stanza">Is it a futile chimera to hope for our meeting?<br>
+                  <p class="poem-stanza">Is it a futile chimera to hope for our meeting?<br>
 To keep faith despite the destiny that keeps us apart...</p>
-                <p class="poem-stanza">Oh dear Star of Gold, you whom my gaze at the horizon implores,<br>
+                  <p class="poem-stanza">Oh dear Star of Gold, you whom my gaze at the horizon implores,<br>
 Do not curse the law that seals our fate,<br>
 For my love transcends the heavens and their decree.</p>
-                <p class="poem-stanza">I am but the mirror of your light,<br>
+                  <p class="poem-stanza">I am but the mirror of your light,<br>
 Yet I shall remain your primary guardian.</p>
-                <p class="poem-stanza">So soothe your sacred fires and rest your heart,<br>
+                  <p class="poem-stanza">So soothe your sacred fires and rest your heart,<br>
 For the sky keeps our moment of bliss in secret...</p>
-                <p class="poem-stanza">The soft shadow of an eclipse is yet to come,<br>
+                  <p class="poem-stanza">The soft shadow of an eclipse is yet to come,<br>
 Where our wandering celestial souls may finally unite...</p>
+                </div>
               </div>
             </div>
           </article>
@@ -619,46 +667,48 @@ Where our wandering celestial souls may finally unite...</p>
             </div>
             <p class="entry-dateline">Posted by ockfeld @ October 12, 2026</p>
             <div class="entry-content" data-slot="entry-02" id="poem-02">
-              <div class="poem-wrapper" data-lang="fr">
-                <h4 class="poem-subhead poem-date">02 September 2026</h4>
-                <br>
-                <p class="poem-stanza">Te voilà, chère souveraine d&#x27;or,<br>
+              <div class="poem-swap-stage">
+                <div class="poem-wrapper" data-lang="fr">
+                  <h4 class="poem-subhead poem-date">02 September 2026</h4>
+                  <br>
+                  <p class="poem-stanza">Te voilà, chère souveraine d&#x27;or,<br>
 L&#x27;été s&#x27;en va pour annoncer ton retour.<br>
 Le jour décline et le ciel s&#x27;endort<br>
 Pour accueillir ton rythme et boire ton amour...</p>
-                <p class="poem-stanza">Tu rôdes dans les ruelles avec un souffle naissant<br>
+                  <p class="poem-stanza">Tu rôdes dans les ruelles avec un souffle naissant<br>
 Et peins la terre de nouvelles couleurs,<br>
 Propageant ta tendre mélancolie en doux frissonnements,<br>
 Avec des murmures apaisants et une frêle lueur...</p>
-                <p class="poem-stanza">Ta présence caresse mon âme,<br>
+                  <p class="poem-stanza">Ta présence caresse mon âme,<br>
 Emplit ma vie de joie et me fait vivre.<br>
 J&#x27;ai tant attendu ton étreinte qui me pâme<br>
 Et ton parfum enivrant qui me délivre...</p>
-                <p class="poem-stanza">Sois la bienvenue, ô saison de mon cœur !<br>
+                  <p class="poem-stanza">Sois la bienvenue, ô saison de mon cœur !<br>
 Installe ton règne et ferme le jour.<br>
 Je t&#x27;ouvre mes bras et cède mes peurs<br>
 Pour enfin t&#x27;aimer à mon tour...</p>
-              </div>
+                </div>
 
-              <div class="poem-wrapper" data-lang="en" hidden>
-                <h4 class="poem-subhead poem-date">02 September 2026</h4>
-                <br>
-                <p class="poem-stanza">Here you are, dear golden sovereign,<br>
+                <div class="poem-wrapper is-hidden" data-lang="en">
+                  <h4 class="poem-subhead poem-date">02 September 2026</h4>
+                  <br>
+                  <p class="poem-stanza">Here you are, dear golden sovereign,<br>
 Summer departs to herald your return.<br>
 The day wanes and the sky drifts into slumber,<br>
 To welcome your rhythm and drink in your love...</p>
-                <p class="poem-stanza">You roam through the narrow lanes with a nascent breath,<br>
+                  <p class="poem-stanza">You roam through the narrow lanes with a nascent breath,<br>
 Painting the earth in colors anew,<br>
 Spreading your tender melancholy in gentle shivers,<br>
 With soothing whispers and a fragile, soft glow...</p>
-                <p class="poem-stanza">Your presence caresses my soul,<br>
+                  <p class="poem-stanza">Your presence caresses my soul,<br>
 Fills my life with joy, and brings me to life.<br>
 I have longed for your embrace, which leaves me swooning,<br>
 And for your intoxicating scent, which sets me free...</p>
-                <p class="poem-stanza">Welcome, O season of my heart!<br>
+                  <p class="poem-stanza">Welcome, O season of my heart!<br>
 Establish your reign and bring the day to a close.<br>
 I open my arms to you and surrender my fears,<br>
 So that I, in turn, may finally love you...</p>
+                </div>
               </div>
             </div>
           </article>
@@ -975,6 +1025,49 @@ So that I, in turn, may finally love you...</p>
         });
       }
 
+      function crossfadePoem(outgoingEl, incomingEl, onComplete) {
+        if (!outgoingEl || !incomingEl) return;
+
+        if (outgoingEl._fadeTimer) {
+          clearTimeout(outgoingEl._fadeTimer);
+          outgoingEl._fadeTimer = null;
+        }
+        if (incomingEl._fadeTimer) {
+          clearTimeout(incomingEl._fadeTimer);
+          incomingEl._fadeTimer = null;
+        }
+
+        if (prefersReducedMotion) {
+          outgoingEl.classList.remove("is-entering", "is-fading-in", "is-fading-out");
+          outgoingEl.classList.add("is-hidden");
+          incomingEl.classList.remove("is-hidden", "is-entering", "is-fading-in", "is-fading-out");
+          if (onComplete) onComplete();
+          return;
+        }
+
+        outgoingEl.classList.remove("is-hidden", "is-entering", "is-fading-in");
+        outgoingEl.classList.add("is-fading-out");
+
+        incomingEl.classList.remove("is-hidden", "is-fading-out", "is-fading-in");
+        incomingEl.classList.add("is-entering");
+
+        // Force reflow so the incoming element starts at opacity: 0 before fading in
+        void incomingEl.offsetWidth;
+        incomingEl.classList.add("is-fading-in");
+
+        outgoingEl._fadeTimer = setTimeout(function () {
+          outgoingEl.classList.remove("is-fading-out");
+          outgoingEl.classList.add("is-hidden");
+          outgoingEl._fadeTimer = null;
+        }, 260);
+
+        incomingEl._fadeTimer = setTimeout(function () {
+          incomingEl.classList.remove("is-entering", "is-fading-in");
+          incomingEl._fadeTimer = null;
+          if (onComplete) onComplete();
+        }, 260);
+      }
+
       for (var i = 0; i < langBtns.length; i++) {
         langBtns[i].addEventListener("click", function () {
           var targetId = this.getAttribute("data-target");
@@ -985,17 +1078,17 @@ So that I, in turn, may finally love you...</p>
           var enBlock = container.querySelector('[data-lang="en"]');
           if (!frBlock || !enBlock) return;
 
-          var showEnglish = enBlock.hasAttribute("hidden");
-          if (showEnglish) {
-            frBlock.setAttribute("hidden", "");
-            enBlock.removeAttribute("hidden");
-          } else {
-            enBlock.setAttribute("hidden", "");
-            frBlock.removeAttribute("hidden");
-          }
+          var currentlyShowingEnglish = this.getAttribute("aria-pressed") === "true";
+          var showEnglish = !currentlyShowingEnglish;
 
           this.classList.toggle("active", showEnglish);
           this.setAttribute("aria-pressed", showEnglish ? "true" : "false");
+
+          if (showEnglish) {
+            crossfadePoem(frBlock, enBlock);
+          } else {
+            crossfadePoem(enBlock, frBlock);
+          }
         });
       }
 
