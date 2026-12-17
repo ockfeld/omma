@@ -181,7 +181,7 @@
 
     body.use-ms-gothic .sidebar-title {
       font-size: 14px;
-      font-style: normal;
+      font-style: italic;
     }
 
     body.use-ms-gothic .sidebar-subtitle,
@@ -211,6 +211,29 @@
 
     body.use-ms-gothic #entries .entry-block h3 {
       font-size: 14px;
+    }
+
+    .mangapunksai-roamer {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 64px;
+      height: auto;
+      z-index: 999;
+      pointer-events: none;
+      user-select: none;
+      image-rendering: pixelated;
+    }
+
+    body.use-ms-gothic .mangapunksai-roamer {
+      display: block;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body.use-ms-gothic .mangapunksai-roamer {
+        display: none;
+      }
     }
 
     .section-heading {
@@ -413,6 +436,8 @@
   </style>
 </head>
 <body>
+  <img id="mangapunksai-roamer" class="mangapunksai-roamer" src="assets/mangapunksai.gif" alt="" aria-hidden="true">
+
   <div class="zine-layout">
     <aside class="left-sidebar" aria-label="Site Navigation and Notes">
       <img class="sidebar-graphic" src="assets/graphic.gif" alt="Archive emblem graphic">
@@ -770,11 +795,119 @@ Pour enfin t&#x27;aimer à mon tour...</p>
   <script>
     (function () {
       var btn = document.getElementById("font-toggle");
+      var roamer = document.getElementById("mangapunksai-roamer");
       if (!btn) return;
+
+      var prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var rafId = null;
+      var lastTime = null;
+      var x = 40;
+      var y = 60;
+      var vx = 78;
+      var vy = 62;
+      var flutterPhase = 0;
+
+      function clampToViewport() {
+        if (!roamer) return;
+        var spriteW = roamer.offsetWidth || 64;
+        var spriteH = roamer.offsetHeight || 64;
+        var maxX = Math.max(0, window.innerWidth - spriteW);
+        var maxY = Math.max(0, window.innerHeight - spriteH);
+
+        if (x > maxX) {
+          x = maxX;
+          vx = -Math.abs(vx);
+        } else if (x < 0) {
+          x = 0;
+          vx = Math.abs(vx);
+        }
+
+        if (y > maxY) {
+          y = maxY;
+          vy = -Math.abs(vy);
+        } else if (y < 0) {
+          y = 0;
+          vy = Math.abs(vy);
+        }
+      }
+
+      function stepRoamer(timestamp) {
+        if (!roamer || !document.body.classList.contains("use-ms-gothic") || prefersReducedMotion) {
+          rafId = null;
+          lastTime = null;
+          return;
+        }
+
+        if (lastTime === null) {
+          lastTime = timestamp;
+        }
+        var dt = Math.min((timestamp - lastTime) / 1000, 0.05);
+        lastTime = timestamp;
+
+        var spriteW = roamer.offsetWidth || 64;
+        var spriteH = roamer.offsetHeight || 64;
+        var maxX = Math.max(0, window.innerWidth - spriteW);
+        var maxY = Math.max(0, window.innerHeight - spriteH);
+
+        flutterPhase += dt * 7.5;
+        var flutterOffset = Math.sin(flutterPhase) * 6;
+        var tiltDeg = Math.cos(flutterPhase) * 5;
+
+        x += vx * dt;
+        y += vy * dt;
+
+        if (x <= 0) {
+          x = 0;
+          vx = Math.abs(vx);
+        } else if (x >= maxX) {
+          x = maxX;
+          vx = -Math.abs(vx);
+        }
+
+        if (y <= 0) {
+          y = 0;
+          vy = Math.abs(vy);
+        } else if (y >= maxY) {
+          y = maxY;
+          vy = -Math.abs(vy);
+        }
+
+        var drawY = Math.min(maxY, Math.max(0, y + flutterOffset));
+        var facingScale = vx < 0 ? -1 : 1;
+
+        roamer.style.transform =
+          "translate3d(" + x.toFixed(1) + "px, " + drawY.toFixed(1) + "px, 0) " +
+          "scaleX(" + facingScale + ") rotate(" + tiltDeg.toFixed(1) + "deg)";
+
+        rafId = window.requestAnimationFrame(stepRoamer);
+      }
+
+      function syncRoamer(enabled) {
+        if (!roamer) return;
+        if (enabled && !prefersReducedMotion) {
+          clampToViewport();
+          if (rafId === null) {
+            lastTime = null;
+            rafId = window.requestAnimationFrame(stepRoamer);
+          }
+        } else if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+          lastTime = null;
+        }
+      }
+
       btn.addEventListener("click", function () {
         var enabled = document.body.classList.toggle("use-ms-gothic");
         btn.classList.toggle("active", enabled);
         btn.setAttribute("aria-pressed", enabled ? "true" : "false");
+        syncRoamer(enabled);
+      });
+
+      window.addEventListener("resize", function () {
+        if (document.body.classList.contains("use-ms-gothic")) {
+          clampToViewport();
+        }
       });
     })();
   </script>
