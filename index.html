@@ -227,6 +227,16 @@
       image-rendering: pixelated;
     }
 
+    body.use-ms-gothic .mangapunksai-roamer {
+      display: block;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body.use-ms-gothic .mangapunksai-roamer {
+        display: none;
+      }
+    }
+
     .section-heading {
       margin: 22px 0 8px 0;
       font-family: "Times New Roman", Times, Georgia, serif;
@@ -426,7 +436,7 @@
     }
   </style>
 </head>
-<body class="use-ms-gothic">
+<body>
   <img id="mangapunksai-roamer" class="mangapunksai-roamer" src="assets/mangapunksai.gif" width="25" height="27" alt="" aria-hidden="true">
 
   <div class="zine-layout">
@@ -460,7 +470,7 @@
       <header class="issue-header">
         <div class="issue-header-row">
           <p class="issue-line">December 2026 ~ Archive Edition ~ ömma stjärna, min älskade</p>
-          <button type="button" id="font-toggle" class="font-toggle-btn active" aria-pressed="true">ms gothic</button>
+          <button type="button" id="font-toggle" class="font-toggle-btn" aria-pressed="false">ms gothic</button>
         </div>
       </header>
 
@@ -891,7 +901,7 @@ Pour enfin t&#x27;aimer à mon tour...</p>
         var enabled = document.body.classList.toggle("use-ms-gothic");
         btn.classList.toggle("active", enabled);
         btn.setAttribute("aria-pressed", enabled ? "true" : "false");
-        syncRoamer(false);
+        syncRoamer(enabled);
       });
 
       window.addEventListener("resize", function () {
