@@ -32,3 +32,6 @@ Static archive journal and personal writing repository by Också Stewart (ockfel
 * oförmöget komplex (public collection): https://ockfeld.github.io/komplex/
 * oförmöget komplex (private collection): https://ockfeld.github.io/komp.system/
 * Hosted by: https://ockfeld.github.io/THE-OCKFELD-REPORT/
+
+
+© 2026 Också Stewart (ockfeld). All rights reserved.
