@@ -2,7 +2,7 @@
 
 Static archive journal and personal writing repository by Också Stewart (ockfeld), featuring dual-language poetry, letters, and reflections.
 
-## File Structure
+## Project Structure
 
 ```text
 /
