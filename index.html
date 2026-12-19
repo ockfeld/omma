@@ -301,12 +301,12 @@
       image-rendering: pixelated;
     }
 
-    body.use-ms-gothic.show-mangapunksai .mangapunksai-roamer {
+    body.show-mangapunksai .mangapunksai-roamer {
       display: block;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      body.use-ms-gothic.show-mangapunksai .mangapunksai-roamer {
+      body.show-mangapunksai .mangapunksai-roamer {
         display: none;
       }
     }
@@ -540,7 +540,7 @@
         <div class="issue-header-row">
           <p class="issue-line">December 2026 ~ Archive Edition ~ ömma stjärna, min älskade</p>
           <button type="button" id="font-toggle" class="font-toggle-btn" aria-pressed="false">ms gothic</button>
-          <button type="button" id="hover-toggle" class="font-toggle-btn" aria-pressed="false">hover: off</button>
+          <button type="button" id="hover-toggle" class="font-toggle-btn" aria-pressed="false">hover</button>
         </div>
       </header>
 
@@ -944,11 +944,7 @@ So that I, in turn, may finally love you...</p>
       var flutterPhase = 0;
 
       function isRoamerActive() {
-        return (
-          document.body.classList.contains("use-ms-gothic") &&
-          roamerEnabled &&
-          !prefersReducedMotion
-        );
+        return roamerEnabled && !prefersReducedMotion;
       }
 
       function clampToViewport() {
@@ -1045,7 +1041,6 @@ So that I, in turn, may finally love you...</p>
           var enabled = document.body.classList.toggle("use-ms-gothic");
           btn.classList.toggle("active", enabled);
           btn.setAttribute("aria-pressed", enabled ? "true" : "false");
-          syncRoamer();
         });
       }
 
@@ -1054,7 +1049,6 @@ So that I, in turn, may finally love you...</p>
           roamerEnabled = !roamerEnabled;
           hoverBtn.classList.toggle("active", roamerEnabled);
           hoverBtn.setAttribute("aria-pressed", roamerEnabled ? "true" : "false");
-          hoverBtn.textContent = roamerEnabled ? "hover: on" : "hover: off";
           syncRoamer();
         });
       }
