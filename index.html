@@ -301,12 +301,12 @@
       image-rendering: pixelated;
     }
 
-    body.use-ms-gothic .mangapunksai-roamer {
+    body.use-ms-gothic.show-mangapunksai .mangapunksai-roamer {
       display: block;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      body.use-ms-gothic .mangapunksai-roamer {
+      body.use-ms-gothic.show-mangapunksai .mangapunksai-roamer {
         display: none;
       }
     }
@@ -540,6 +540,7 @@
         <div class="issue-header-row">
           <p class="issue-line">December 2026 ~ Archive Edition ~ ömma stjärna, min älskade</p>
           <button type="button" id="font-toggle" class="font-toggle-btn" aria-pressed="false">ms gothic</button>
+          <button type="button" id="hover-toggle" class="font-toggle-btn" aria-pressed="false">hover: off</button>
         </div>
       </header>
 
@@ -924,8 +925,11 @@ So that I, in turn, may finally love you...</p>
   <script>
     (function () {
       var btn = document.getElementById("font-toggle");
+      var hoverBtn = document.getElementById("hover-toggle");
       var roamer = document.getElementById("mangapunksai-roamer");
       var langBtns = document.querySelectorAll(".poem-lang-toggle");
+
+      var roamerEnabled = false;
 
       var ROAMER_WIDTH = 25;
       var ROAMER_HEIGHT = 27;
@@ -938,6 +942,14 @@ So that I, in turn, may finally love you...</p>
       var vx = 78;
       var vy = 62;
       var flutterPhase = 0;
+
+      function isRoamerActive() {
+        return (
+          document.body.classList.contains("use-ms-gothic") &&
+          roamerEnabled &&
+          !prefersReducedMotion
+        );
+      }
 
       function clampToViewport() {
         if (!roamer) return;
@@ -962,7 +974,7 @@ So that I, in turn, may finally love you...</p>
       }
 
       function stepRoamer(timestamp) {
-        if (!roamer || !document.body.classList.contains("use-ms-gothic") || prefersReducedMotion) {
+        if (!roamer || !isRoamerActive()) {
           rafId = null;
           lastTime = null;
           return;
@@ -1010,9 +1022,12 @@ So that I, in turn, may finally love you...</p>
         rafId = window.requestAnimationFrame(stepRoamer);
       }
 
-      function syncRoamer(enabled) {
+      function syncRoamer() {
         if (!roamer) return;
-        if (enabled && !prefersReducedMotion) {
+        var active = isRoamerActive();
+        document.body.classList.toggle("show-mangapunksai", active);
+
+        if (active) {
           clampToViewport();
           if (rafId === null) {
             lastTime = null;
@@ -1030,7 +1045,17 @@ So that I, in turn, may finally love you...</p>
           var enabled = document.body.classList.toggle("use-ms-gothic");
           btn.classList.toggle("active", enabled);
           btn.setAttribute("aria-pressed", enabled ? "true" : "false");
-          syncRoamer(enabled);
+          syncRoamer();
+        });
+      }
+
+      if (hoverBtn) {
+        hoverBtn.addEventListener("click", function () {
+          roamerEnabled = !roamerEnabled;
+          hoverBtn.classList.toggle("active", roamerEnabled);
+          hoverBtn.setAttribute("aria-pressed", roamerEnabled ? "true" : "false");
+          hoverBtn.textContent = roamerEnabled ? "hover: on" : "hover: off";
+          syncRoamer();
         });
       }
 
@@ -1102,7 +1127,7 @@ So that I, in turn, may finally love you...</p>
       }
 
       window.addEventListener("resize", function () {
-        if (document.body.classList.contains("use-ms-gothic")) {
+        if (isRoamerActive()) {
           clampToViewport();
         }
       });
