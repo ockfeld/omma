@@ -34,4 +34,7 @@ Static archive journal and personal writing repository by Också Stewart (ockfel
 * Hosted by: https://ockfeld.github.io/THE-OCKFELD-REPORT/
 
 
-© 2026 Också Stewart (ockfeld). All rights reserved.
+
+## License
+
+© 2026 Också Stewart (`ockfeld`). All rights reserved.
