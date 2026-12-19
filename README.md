@@ -22,7 +22,7 @@ Static archive journal and personal writing repository by Också Stewart (ockfel
 * `assets/background.gif`: Repeating page background texture.
 * `assets/favicon.ico`: Site favicon.
 * `assets/graphic.gif`: Sidebar emblem graphic.
-* `assets/mangapunksai.gif`: Animated roamer sprite displayed across the viewport when MS Gothic mode is enabled.
+* `assets/mangapunksai.gif`: Animated roamer sprite displayed across the viewport when 'roamer' mode is enabled.
 * `assets/MS-Gothic.woff2`: Webfont used for header typography and optional full-page MS Gothic toggle mode.
 
 ## Related Links
@@ -31,7 +31,6 @@ Static archive journal and personal writing repository by Också Stewart (ockfel
 * The Ockfeld Method: https://ockfeld.github.io/method/
 * oförmöget komplex (public collection): https://ockfeld.github.io/komplex/
 * oförmöget komplex (private collection): https://ockfeld.github.io/komp.system/
-* Hosted by: https://ockfeld.github.io/THE-OCKFELD-REPORT/
 
 
 
