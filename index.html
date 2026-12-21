@@ -930,6 +930,7 @@ So that I, in turn, may finally love you...</p>
       var langBtns = document.querySelectorAll(".poem-lang-toggle");
 
       var roamerEnabled = false;
+      var roamerToggleCount = 0;
 
       var ROAMER_WIDTH = 25;
       var ROAMER_HEIGHT = 27;
@@ -941,7 +942,25 @@ So that I, in turn, may finally love you...</p>
       var y = 60;
       var vx = 78;
       var vy = 62;
+      var flutterSpeed = 7.5;
+      var flutterAmp = 6;
+      var tiltAmp = 5;
       var flutterPhase = 0;
+
+      function randomizeRoamPath() {
+        var angle = Math.random() * Math.PI * 2;
+        var speed = 55 + Math.random() * 85;
+        vx = Math.cos(angle) * speed;
+        vy = Math.sin(angle) * speed;
+
+        if (Math.abs(vx) < 28) vx = (vx < 0 ? -1 : 1) * 28;
+        if (Math.abs(vy) < 28) vy = (vy < 0 ? -1 : 1) * 28;
+
+        flutterSpeed = 5.5 + Math.random() * 5.5;
+        flutterAmp = 4 + Math.random() * 6;
+        tiltAmp = 3 + Math.random() * 6;
+        flutterPhase = Math.random() * Math.PI * 2;
+      }
 
       function isRoamerActive() {
         return roamerEnabled && !prefersReducedMotion;
@@ -985,9 +1004,9 @@ So that I, in turn, may finally love you...</p>
         var maxX = Math.max(0, window.innerWidth - ROAMER_WIDTH);
         var maxY = Math.max(0, window.innerHeight - ROAMER_HEIGHT);
 
-        flutterPhase += dt * 7.5;
-        var flutterOffset = Math.sin(flutterPhase) * 6;
-        var tiltDeg = Math.cos(flutterPhase) * 5;
+        flutterPhase += dt * flutterSpeed;
+        var flutterOffset = Math.sin(flutterPhase) * flutterAmp;
+        var tiltDeg = Math.cos(flutterPhase) * tiltAmp;
 
         x += vx * dt;
         y += vy * dt;
@@ -1058,7 +1077,14 @@ So that I, in turn, may finally love you...</p>
 
       if (hoverBtn) {
         hoverBtn.addEventListener("click", function () {
-          setRoamerEnabled(!roamerEnabled);
+          var nextEnabled = !roamerEnabled;
+          roamerToggleCount += 1;
+
+          if (nextEnabled && roamerToggleCount % 2 === 1) {
+            randomizeRoamPath();
+          }
+
+          setRoamerEnabled(nextEnabled);
         });
       }
 
