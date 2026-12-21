@@ -930,7 +930,6 @@ So that I, in turn, may finally love you...</p>
       var langBtns = document.querySelectorAll(".poem-lang-toggle");
 
       var roamerEnabled = false;
-      var roamerToggleCount = 0;
 
       var ROAMER_WIDTH = 25;
       var ROAMER_HEIGHT = 27;
@@ -946,10 +945,20 @@ So that I, in turn, may finally love you...</p>
       var flutterAmp = 6;
       var tiltAmp = 5;
       var flutterPhase = 0;
+      var lastAngle = null;
 
       function randomizeRoamPath() {
         var angle = Math.random() * Math.PI * 2;
-        var speed = 55 + Math.random() * 85;
+        if (lastAngle !== null) {
+          var diff = Math.abs(angle - lastAngle) % (Math.PI * 2);
+          if (diff > Math.PI) diff = Math.PI * 2 - diff;
+          if (diff < Math.PI / 3) {
+            angle = (angle + Math.PI * 0.75) % (Math.PI * 2);
+          }
+        }
+        lastAngle = angle;
+
+        var speed = 65 + Math.random() * 85;
         vx = Math.cos(angle) * speed;
         vy = Math.sin(angle) * speed;
 
@@ -1078,9 +1087,8 @@ So that I, in turn, may finally love you...</p>
       if (hoverBtn) {
         hoverBtn.addEventListener("click", function () {
           var nextEnabled = !roamerEnabled;
-          roamerToggleCount += 1;
 
-          if (nextEnabled && roamerToggleCount % 2 === 1) {
+          if (nextEnabled) {
             randomizeRoamPath();
           }
 
