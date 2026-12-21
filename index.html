@@ -1036,20 +1036,29 @@ So that I, in turn, may finally love you...</p>
         }
       }
 
+      function setRoamerEnabled(enabled) {
+        roamerEnabled = Boolean(enabled);
+        if (hoverBtn) {
+          hoverBtn.classList.toggle("active", roamerEnabled);
+          hoverBtn.setAttribute("aria-pressed", roamerEnabled ? "true" : "false");
+        }
+        syncRoamer();
+      }
+
       if (btn) {
         btn.addEventListener("click", function () {
           var enabled = document.body.classList.toggle("use-ms-gothic");
           btn.classList.toggle("active", enabled);
           btn.setAttribute("aria-pressed", enabled ? "true" : "false");
+          if (enabled) {
+            setRoamerEnabled(true);
+          }
         });
       }
 
       if (hoverBtn) {
         hoverBtn.addEventListener("click", function () {
-          roamerEnabled = !roamerEnabled;
-          hoverBtn.classList.toggle("active", roamerEnabled);
-          hoverBtn.setAttribute("aria-pressed", roamerEnabled ? "true" : "false");
-          syncRoamer();
+          setRoamerEnabled(!roamerEnabled);
         });
       }
 
