@@ -941,13 +941,22 @@ So that I, in turn, may finally love you...</p>
       var y = 60;
       var vx = 78;
       var vy = 62;
+      var targetVx = 78;
+      var targetVy = 62;
       var flutterSpeed = 7.5;
       var flutterAmp = 6;
       var tiltAmp = 5;
       var flutterPhase = 0;
       var lastAngle = null;
 
-      function randomizeRoamPath() {
+      // Autonomous trajectory alternation + occasional goofy maneuvers
+      var nextShiftIn = 4.2;
+      var shiftsSinceManeuver = 0;
+      var maneuver = null; // null | "spin" | "zigzag" | "hop"
+      var maneuverTime = 0;
+      var maneuverDuration = 0;
+
+      function pickTargetVelocity() {
         var angle = Math.random() * Math.PI * 2;
         if (lastAngle !== null) {
           var diff = Math.abs(angle - lastAngle) % (Math.PI * 2);
@@ -958,17 +967,47 @@ So that I, in turn, may finally love you...</p>
         }
         lastAngle = angle;
 
-        var speed = 65 + Math.random() * 85;
-        vx = Math.cos(angle) * speed;
-        vy = Math.sin(angle) * speed;
+        var speed = 60 + Math.random() * 90;
+        var nvx = Math.cos(angle) * speed;
+        var nvy = Math.sin(angle) * speed;
 
-        if (Math.abs(vx) < 28) vx = (vx < 0 ? -1 : 1) * 28;
-        if (Math.abs(vy) < 28) vy = (vy < 0 ? -1 : 1) * 28;
+        if (Math.abs(nvx) < 28) nvx = (nvx < 0 ? -1 : 1) * 28;
+        if (Math.abs(nvy) < 28) nvy = (nvy < 0 ? -1 : 1) * 28;
+
+        targetVx = nvx;
+        targetVy = nvy;
 
         flutterSpeed = 5.5 + Math.random() * 5.5;
         flutterAmp = 4 + Math.random() * 6;
         tiltAmp = 3 + Math.random() * 6;
+      }
+
+      function maybeStartGoofyManeuver() {
+        shiftsSinceManeuver += 1;
+        if (maneuver !== null) return;
+        if (shiftsSinceManeuver < 2) return;
+        if (Math.random() > 0.45) return;
+
+        var tricks = ["spin", "zigzag", "hop"];
+        maneuver = tricks[Math.floor(Math.random() * tricks.length)];
+        maneuverTime = 0;
+        maneuverDuration = maneuver === "spin" ? 0.85 : (maneuver === "zigzag" ? 1.1 : 0.9);
+        shiftsSinceManeuver = 0;
+      }
+
+      function resetManeuverState() {
+        maneuver = null;
+        maneuverTime = 0;
+        maneuverDuration = 0;
+        nextShiftIn = 3.5 + Math.random() * 3.0;
+      }
+
+      function randomizeRoamPath() {
+        pickTargetVelocity();
+        vx = targetVx;
+        vy = targetVy;
         flutterPhase = Math.random() * Math.PI * 2;
+        resetManeuverState();
       }
 
       function isRoamerActive() {
@@ -983,17 +1022,21 @@ So that I, in turn, may finally love you...</p>
         if (x > maxX) {
           x = maxX;
           vx = -Math.abs(vx);
+          targetVx = -Math.abs(targetVx);
         } else if (x < 0) {
           x = 0;
           vx = Math.abs(vx);
+          targetVx = Math.abs(targetVx);
         }
 
         if (y > maxY) {
           y = maxY;
           vy = -Math.abs(vy);
+          targetVy = -Math.abs(targetVy);
         } else if (y < 0) {
           y = 0;
           vy = Math.abs(vy);
+          targetVy = Math.abs(targetVy);
         }
       }
 
@@ -1013,35 +1056,75 @@ So that I, in turn, may finally love you...</p>
         var maxX = Math.max(0, window.innerWidth - ROAMER_WIDTH);
         var maxY = Math.max(0, window.innerHeight - ROAMER_HEIGHT);
 
+        // Alternate trajectory automatically while roaming
+        nextShiftIn -= dt;
+        if (nextShiftIn <= 0) {
+          pickTargetVelocity();
+          maybeStartGoofyManeuver();
+          nextShiftIn = 3.5 + Math.random() * 3.0;
+        }
+
+        var blend = Math.min(1, dt * 2.2);
+        vx += (targetVx - vx) * blend;
+        vy += (targetVy - vy) * blend;
+
         flutterPhase += dt * flutterSpeed;
         var flutterOffset = Math.sin(flutterPhase) * flutterAmp;
         var tiltDeg = Math.cos(flutterPhase) * tiltAmp;
+        var extraSpinDeg = 0;
+        var moveVx = vx;
+        var moveVy = vy;
 
-        x += vx * dt;
-        y += vy * dt;
+        if (maneuver !== null) {
+          maneuverTime += dt;
+          var progress = Math.min(1, maneuverTime / maneuverDuration);
+
+          if (maneuver === "spin") {
+            extraSpinDeg = progress * 360;
+          } else if (maneuver === "zigzag") {
+            moveVx = -vx * 1.15;
+            moveVy = vy + Math.sin(progress * Math.PI * 4) * 140;
+            tiltDeg = Math.sin(progress * Math.PI * 6) * 28;
+          } else if (maneuver === "hop") {
+            flutterOffset += -Math.sin(progress * Math.PI) * 34;
+            tiltDeg = Math.cos(progress * Math.PI * 2) * 18;
+          }
+
+          if (maneuverTime >= maneuverDuration) {
+            maneuver = null;
+            maneuverTime = 0;
+          }
+        }
+
+        x += moveVx * dt;
+        y += moveVy * dt;
 
         if (x <= 0) {
           x = 0;
           vx = Math.abs(vx);
+          targetVx = Math.abs(targetVx);
         } else if (x >= maxX) {
           x = maxX;
           vx = -Math.abs(vx);
+          targetVx = -Math.abs(targetVx);
         }
 
         if (y <= 0) {
           y = 0;
           vy = Math.abs(vy);
+          targetVy = Math.abs(targetVy);
         } else if (y >= maxY) {
           y = maxY;
           vy = -Math.abs(vy);
+          targetVy = -Math.abs(targetVy);
         }
 
         var drawY = Math.min(maxY, Math.max(0, y + flutterOffset));
-        var facingScale = vx < 0 ? -1 : 1;
+        var facingScale = moveVx < 0 ? -1 : 1;
 
         roamer.style.transform =
           "translate3d(" + x.toFixed(1) + "px, " + drawY.toFixed(1) + "px, 0) " +
-          "scaleX(" + facingScale + ") rotate(" + tiltDeg.toFixed(1) + "deg)";
+          "scaleX(" + facingScale + ") rotate(" + (tiltDeg + extraSpinDeg).toFixed(1) + "deg)";
 
         rafId = window.requestAnimationFrame(stepRoamer);
       }
@@ -1057,10 +1140,13 @@ So that I, in turn, may finally love you...</p>
             lastTime = null;
             rafId = window.requestAnimationFrame(stepRoamer);
           }
-        } else if (rafId !== null) {
-          window.cancelAnimationFrame(rafId);
-          rafId = null;
-          lastTime = null;
+        } else {
+          resetManeuverState();
+          if (rafId !== null) {
+            window.cancelAnimationFrame(rafId);
+            rafId = null;
+            lastTime = null;
+          }
         }
       }
 
