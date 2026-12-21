@@ -939,73 +939,55 @@ So that I, in turn, may finally love you...</p>
       var lastTime = null;
       var x = 40;
       var y = 60;
-      var vx = 78;
-      var vy = 62;
-      var targetVx = 78;
-      var targetVy = 62;
+      var vx = 115;
+      var vy = 92;
       var flutterSpeed = 7.5;
       var flutterAmp = 6;
       var tiltAmp = 5;
       var flutterPhase = 0;
-      var lastAngle = null;
 
-      // Autonomous trajectory alternation + occasional goofy maneuvers
-      var nextShiftIn = 4.2;
-      var shiftsSinceManeuver = 0;
-      var maneuver = null; // null | "spin" | "zigzag" | "hop"
+      // Default bounce-mode maneuver cycling across bounces
+      var maneuverCycle = ["spin", "zigzag", "hop", null];
+      var maneuverIndex = 0;
+      var maneuver = maneuverCycle[0]; // "spin" | "zigzag" | "hop" | null
       var maneuverTime = 0;
-      var maneuverDuration = 0;
+      var maneuverDuration = 0.85;
 
-      function pickTargetVelocity() {
-        var angle = Math.random() * Math.PI * 2;
-        if (lastAngle !== null) {
-          var diff = Math.abs(angle - lastAngle) % (Math.PI * 2);
-          if (diff > Math.PI) diff = Math.PI * 2 - diff;
-          if (diff < Math.PI / 3) {
-            angle = (angle + Math.PI * 0.75) % (Math.PI * 2);
-          }
-        }
-        lastAngle = angle;
-
-        var speed = 60 + Math.random() * 90;
-        var nvx = Math.cos(angle) * speed;
-        var nvy = Math.sin(angle) * speed;
-
-        if (Math.abs(nvx) < 28) nvx = (nvx < 0 ? -1 : 1) * 28;
-        if (Math.abs(nvy) < 28) nvy = (nvy < 0 ? -1 : 1) * 28;
-
-        targetVx = nvx;
-        targetVy = nvy;
-
-        flutterSpeed = 5.5 + Math.random() * 5.5;
-        flutterAmp = 4 + Math.random() * 6;
-        tiltAmp = 3 + Math.random() * 6;
+      function getManeuverDuration(mode) {
+        if (mode === "spin") return 0.85;
+        if (mode === "zigzag") return 1.1;
+        if (mode === "hop") return 0.9;
+        return 0;
       }
 
-      function maybeStartGoofyManeuver() {
-        shiftsSinceManeuver += 1;
-        if (maneuver !== null) return;
-        if (shiftsSinceManeuver < 2) return;
-        if (Math.random() > 0.45) return;
-
-        var tricks = ["spin", "zigzag", "hop"];
-        maneuver = tricks[Math.floor(Math.random() * tricks.length)];
+      function cycleManeuverOnBounce() {
+        maneuverIndex = (maneuverIndex + 1) % maneuverCycle.length;
+        maneuver = maneuverCycle[maneuverIndex];
         maneuverTime = 0;
-        maneuverDuration = maneuver === "spin" ? 0.85 : (maneuver === "zigzag" ? 1.1 : 0.9);
-        shiftsSinceManeuver = 0;
+        maneuverDuration = getManeuverDuration(maneuver);
       }
 
       function resetManeuverState() {
-        maneuver = null;
+        maneuverIndex = 0;
+        maneuver = maneuverCycle[0];
         maneuverTime = 0;
-        maneuverDuration = 0;
-        nextShiftIn = 2.5 + Math.random() * 2.5;
+        maneuverDuration = getManeuverDuration(maneuver);
       }
 
       function randomizeRoamPath() {
-        pickTargetVelocity();
-        vx = targetVx;
-        vy = targetVy;
+        var angle = Math.random() * Math.PI * 2;
+        var speed = 95 + Math.random() * 65;
+        var nvx = Math.cos(angle) * speed;
+        var nvy = Math.sin(angle) * speed;
+
+        if (Math.abs(nvx) < 48) nvx = (nvx < 0 ? -1 : 1) * 48;
+        if (Math.abs(nvy) < 48) nvy = (nvy < 0 ? -1 : 1) * 48;
+
+        vx = nvx;
+        vy = nvy;
+        flutterSpeed = 6.5 + Math.random() * 4.5;
+        flutterAmp = 4 + Math.random() * 5;
+        tiltAmp = 3 + Math.random() * 5;
         flutterPhase = Math.random() * Math.PI * 2;
         resetManeuverState();
       }
@@ -1022,21 +1004,17 @@ So that I, in turn, may finally love you...</p>
         if (x > maxX) {
           x = maxX;
           vx = -Math.abs(vx);
-          targetVx = -Math.abs(targetVx);
         } else if (x < 0) {
           x = 0;
           vx = Math.abs(vx);
-          targetVx = Math.abs(targetVx);
         }
 
         if (y > maxY) {
           y = maxY;
           vy = -Math.abs(vy);
-          targetVy = -Math.abs(targetVy);
         } else if (y < 0) {
           y = 0;
           vy = Math.abs(vy);
-          targetVy = Math.abs(targetVy);
         }
       }
 
@@ -1055,24 +1033,6 @@ So that I, in turn, may finally love you...</p>
 
         var maxX = Math.max(0, window.innerWidth - ROAMER_WIDTH);
         var maxY = Math.max(0, window.innerHeight - ROAMER_HEIGHT);
-
-        // Alternate trajectory automatically while roaming
-        nextShiftIn -= dt;
-        if (nextShiftIn <= 0) {
-          pickTargetVelocity();
-          // Nudge slightly off borders so the new heading isn't immediately inverted
-          if (x <= 1) x = Math.min(maxX, 4);
-          else if (x >= maxX - 1) x = Math.max(0, maxX - 4);
-          if (y <= 1) y = Math.min(maxY, 4);
-          else if (y >= maxY - 1) y = Math.max(0, maxY - 4);
-
-          maybeStartGoofyManeuver();
-          nextShiftIn = 2.5 + Math.random() * 2.5;
-        }
-
-        var blend = Math.min(1, dt * 5.0);
-        vx += (targetVx - vx) * blend;
-        vy += (targetVy - vy) * blend;
 
         flutterPhase += dt * flutterSpeed;
         var flutterOffset = Math.sin(flutterPhase) * flutterAmp;
@@ -1105,24 +1065,30 @@ So that I, in turn, may finally love you...</p>
         x += moveVx * dt;
         y += moveVy * dt;
 
+        var bounced = false;
+
         if (x <= 0) {
           x = 0;
           vx = Math.abs(vx);
-          targetVx = Math.abs(targetVx);
+          bounced = true;
         } else if (x >= maxX) {
           x = maxX;
           vx = -Math.abs(vx);
-          targetVx = -Math.abs(targetVx);
+          bounced = true;
         }
 
         if (y <= 0) {
           y = 0;
           vy = Math.abs(vy);
-          targetVy = Math.abs(targetVy);
+          bounced = true;
         } else if (y >= maxY) {
           y = maxY;
           vy = -Math.abs(vy);
-          targetVy = -Math.abs(targetVy);
+          bounced = true;
+        }
+
+        if (bounced) {
+          cycleManeuverOnBounce();
         }
 
         var drawY = Math.min(maxY, Math.max(0, y + flutterOffset));
