@@ -1,12 +1,13 @@
 # ömma stjärna, min älskade
 
-Static archive journal and personal writing repository by Också Stewart (`ockfeld`), featuring dual-language poetry, letters, and reflections.
+Static archive journal and personal writing repository by Också Stewart (`ockfeld`), featuring dual-language poetry, letters, essays, and reflections.
 
 ## Project Structure
 
-```
+```text
 /
 ├── index.html
+├── essay.html
 ├── README.md
 └── assets/
     ├── background.gif
@@ -14,44 +15,30 @@ Static archive journal and personal writing repository by Också Stewart (`ockfe
     ├── graphic.gif
     ├── mangapunksai.gif
     └── MS-Gothic.woff2
-
 ```
 
 ## Overview
 
-* `index.html`: Single-page static archive containing the index and full text of all nine entries, styled with an inline stylesheet.
+- `index.html`: Main archive page containing the index and full text of all nine entries, with sidebar navigation linking to `essay.html`.
+- `essay.html`: Companion page housing *The Nightingale in the Crossfire: How Sentimental Raï Held Algeria Together Through the Black Decade* and its companion listening guide beneath a separator rule.
+- `assets/background.gif`: Repeating page background texture.
+- `assets/favicon.ico`: Site favicon.
+- `assets/graphic.gif`: Sidebar emblem graphic.
+- `assets/mangapunksai.gif`: Animated roamer sprite displayed across the viewport when `roamer` mode is enabled.
+- `assets/MS-Gothic.woff2`: Webfont used for header typography and optional full-page MS Gothic toggle mode.
 
-* `assets/background.gif`: Repeating page background texture.
+## Modes & Features
 
-* `assets/favicon.ico`: Site favicon.
-
-* `assets/graphic.gif`: Sidebar emblem graphic.
-
-* `assets/mangapunksai.gif`: Animated roamer sprite displayed across the viewport when `'roamer'` mode is enabled.
-
-* `assets/MS-Gothic.woff2`: Webfont used for header typography and optional full-page MS Gothic toggle mode.
-
-## 'MS Gothic' Mode
-
-* **Full-Page Typography Toggle:** Switches the archive body and interface text to the self-hosted `MS-Gothic.woff2` webfont, extending the bitmap-style header typography across the entire reading view for a cohesive retro aesthetic.
-
-## Poetry 'English' Toggle
-
-* **Dual-Language Switching:** Allows readers to toggle poetry entries between their original language and English translations directly inline, preserving layout, spacing, and reading flow without reloading the page.
-
-## 'Roamer' Mode
-
-* **Path Mechanics:** Toggling `'roamer'` mode activates `mangapunksai.gif` as an animated sprite that continuously traverses the viewport along a defined/dynamic path, moving freely above the reading layout without interfering with page navigation or text selection.
+- **MS Gothic Mode:** Switches the body and interface text to the self-hosted `MS-Gothic.woff2` webfont for a cohesive retro aesthetic.
+- **Poetry English Toggle:** On `index.html`, crossfades poetry entries inline between French and English translations without reloading the page.
+- **Roamer Mode:** Activates `mangapunksai.gif` as an animated sprite that bounces and maneuvers across the viewport without interfering with navigation or text selection.
 
 ## Related Links
 
-* [Blogspot](https://omma-stjarna.blogspot.com/)
-
-* [The Ockfeld Method](https://ockfeld.github.io/method/)
-
-* [oförmöget komplex (public collection)](https://ockfeld.github.io/komplex/)
-
-* [oförmöget komplex (private collection)](https://ockfeld.github.io/komp.system/)
+- [Blogspot](https://omma-stjarna.blogspot.com/)
+- [The Ockfeld Method](https://ockfeld.github.io/method/)
+- [oförmöget komplex (public collection)](https://ockfeld.github.io/komplex/)
+- [oförmöget komplex (private collection)](https://ockfeld.github.io/komp.system/)
 
 ## License
 
