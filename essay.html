@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Nightingale in the Crossfire — ömma stjärna, min älskade — Också Stewart</title>
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+  <link rel="preload" href="assets/MS-Gothic.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: "OckfeldMSGothic";
+      src: url("assets/MS-Gothic.woff2") format("woff2");
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "OckfeldMSGothic";
+      src: url("assets/MS-Gothic.woff2") format("woff2");
+      font-weight: bold;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      max-width: 100%;
+      overflow-x: clip;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      display: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px 20px 36px 20px;
+      max-width: 100%;
+      overflow-x: clip;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      background-color: #160936;
+      background-image: url("assets/background.gif");
+      background-repeat: repeat;
+      background-position: top left;
+      color: #ffffff;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    .zine-layout {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 205px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .left-sidebar {
+      min-width: 0;
+      text-align: center;
+    }
+
+    .sidebar-graphic {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto 12px auto;
+    }
+
+    .sidebar-title {
+      margin: 0 0 6px 0;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 20px;
+      font-weight: bold;
+      font-style: italic;
+      color: #aa0069;
+      line-height: 1.2;
+    }
+
+    .sidebar-subtitle {
+      margin: 0 0 14px 0;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 16px;
+      font-weight: bold;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .sidebar-blurb {
+      margin: 0 0 18px 0;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 16px;
+      line-height: 1.45;
+      color: #f3ecff;
+      text-align: center;
+    }
+
+    .sidebar-nav {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .sidebar-nav li {
+      margin-bottom: 12px;
+    }
+
+    .sidebar-nav a {
+      color: #aa0069;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 16px;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+    .sidebar-nav a:hover,
+    .sidebar-nav a:focus {
+      color: #ff33a8;
+    }
+
+    .main-column {
+      min-width: 0;
+    }
+
+    .issue-header {
+      margin-bottom: 18px;
+    }
+
+    .issue-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 8px 0;
+    }
+
+    .issue-line {
+      margin: 0;
+      font-family: "MS Gothic", "ＭＳ ゴシック", "OckfeldMSGothic", monospace;
+      font-size: 12px;
+      font-weight: bold;
+      color: #ffffff;
+      letter-spacing: 0.02em;
+    }
+
+    .font-toggle-btn {
+      background: transparent;
+      color: #aa0069;
+      border: 1px solid #aa0069;
+      padding: 2px 8px;
+      font-family: "MS Gothic", "ＭＳ ゴシック", "OckfeldMSGothic", monospace;
+      font-size: 12px;
+      line-height: 1.3;
+      cursor: pointer;
+    }
+
+    .font-toggle-btn:hover,
+    .font-toggle-btn:focus {
+      color: #ff33a8;
+      border-color: #ff33a8;
+      outline: none;
+    }
+
+    .font-toggle-btn.active {
+      background-color: rgba(170, 0, 105, 0.2);
+    }
+
+    body.use-ms-gothic,
+    body.use-ms-gothic * {
+      font-family: "MS Gothic", "ＭＳ ゴシック", "OckfeldMSGothic", monospace !important;
+    }
+
+    body.use-ms-gothic {
+      font-size: 12px;
+    }
+
+    body.use-ms-gothic .sidebar-title {
+      font-size: 14px;
+      font-style: normal;
+    }
+
+    body.use-ms-gothic .sidebar-subtitle,
+    body.use-ms-gothic .sidebar-blurb,
+    body.use-ms-gothic .sidebar-nav a,
+    body.use-ms-gothic .issue-line,
+    body.use-ms-gothic .font-toggle-btn,
+    body.use-ms-gothic .entry-content,
+    body.use-ms-gothic .entry-subhead,
+    body.use-ms-gothic .zine-footer {
+      font-size: 12px;
+      font-style: normal;
+    }
+
+    body.use-ms-gothic .section-heading {
+      font-size: 14px;
+      font-style: normal;
+    }
+
+    body.use-ms-gothic .issue-note,
+    body.use-ms-gothic .entry-dateline {
+      font-size: 12px;
+      font-style: normal;
+    }
+
+    body.use-ms-gothic #entries .entry-block h3 {
+      font-size: 14px;
+    }
+
+    .mangapunksai-roamer {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 25px;
+      height: 27px;
+      z-index: 999;
+      pointer-events: none;
+      user-select: none;
+      image-rendering: pixelated;
+    }
+
+    body.show-mangapunksai .mangapunksai-roamer {
+      display: block;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body.show-mangapunksai .mangapunksai-roamer {
+        display: none;
+      }
+    }
+
+    .section-heading {
+      margin: 22px 0 8px 0;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 22px;
+      font-weight: bold;
+      font-style: italic;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .issue-note {
+      margin: 0 0 16px 0;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 14px;
+      font-style: italic;
+      color: #e6dcf7;
+    }
+
+    .entry-archive-section {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(170, 0, 105, 0.45);
+    }
+
+    .entry-block {
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+    }
+
+    .entry-block + .entry-block {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(170, 0, 105, 0.45);
+    }
+
+    #entries .entry-block h3 {
+      margin: 0 0 6px 0;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 18px;
+      font-weight: bold;
+      color: #aa0069;
+    }
+
+    .entry-dateline {
+      margin: 0 0 14px 0;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 14px;
+      font-style: italic;
+      color: #e6dcf7;
+    }
+
+    .entry-content {
+      margin: 0;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 16px;
+      color: #ffffff;
+    }
+
+    .entry-content p {
+      margin: 0 0 12px 0;
+    }
+
+    .entry-subhead {
+      margin: 18px 0 8px 0;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 16px;
+      font-weight: bold;
+      color: #aa0069;
+    }
+
+    .bullet-title {
+      color: #aa0069;
+      font-weight: bold;
+    }
+
+    .redact-white {
+      color: #ffffff;
+    }
+
+    .entry-list {
+      margin: 0 0 12px 22px;
+      padding: 0;
+    }
+
+    .entry-list li {
+      margin-bottom: 6px;
+    }
+
+    .entry-list .entry-list {
+      margin-top: 6px;
+      margin-bottom: 6px;
+    }
+
+    .status-spacer {
+      margin-top: 28px;
+    }
+
+    .zine-footer {
+      margin-top: 26px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(170, 0, 105, 0.45);
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 16px;
+      color: #e6dcf7;
+    }
+
+    .zine-footer a {
+      color: #aa0069;
+      text-decoration: underline;
+    }
+
+    .zine-footer a:hover,
+    .zine-footer a:focus {
+      color: #ff33a8;
+    }
+
+    @media (max-width: 760px) {
+      body {
+        padding: 12px 14px 28px 14px;
+      }
+
+      .zine-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .sidebar-nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px 14px;
+      }
+
+      .sidebar-nav li {
+        margin-bottom: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <img id="mangapunksai-roamer" class="mangapunksai-roamer" src="assets/mangapunksai.gif" width="25" height="27" alt="" aria-hidden="true">
+
+  <div class="zine-layout">
+    <aside class="left-sidebar" aria-label="Site Navigation and Notes">
+      <img class="sidebar-graphic" src="assets/graphic.gif" alt="Archive emblem graphic">
+      <h2 class="sidebar-title">ömma stjärna, min älskade</h2>
+      <p class="sidebar-subtitle">Också Stewart's<br>Archive Journal.</p>
+
+      <p class="sidebar-blurb">
+        Letters, poems, and reflections gathered by Också.
+      </p>
+
+      <p class="sidebar-blurb">
+        Dual-language and personal writing assembled with care.
+      </p>
+
+      <p class="sidebar-blurb">
+        All 9 posts displayed with love for Mountaha.
+      </p>
+
+      <ul class="sidebar-nav">
+        <li><a href="index.html">Back to Index</a></li>
+        <li><a href="https://ockfeld.github.io/method/" target="_blank" rel="noopener">The Ockfeld Method</a></li>
+        <li><a href="https://ockfeld.github.io/komplex/" target="_blank" rel="noopener">oförmöget komplex [public]</a></li>
+        <li><a href="https://ockfeld.github.io/komp.system/" target="_blank" rel="noopener">oförmöget komplex [private]</a></li>
+        <li><a href="https://omma-stjarna.blogspot.com/" target="_blank" rel="noopener">ömma stjärna, min älskade Blogspot</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-column">
+      <header class="issue-header">
+        <div class="issue-header-row">
+          <p class="issue-line">December 2026 ~ Archive Edition ~ ömma stjärna, min älskade</p>
+          <button type="button" id="font-toggle" class="font-toggle-btn" aria-pressed="false">ms gothic</button>
+          <button type="button" id="hover-toggle" class="font-toggle-btn" aria-pressed="false">roamer</button>
+        </div>
+      </header>
+
+      <section id="entries" aria-label="Essay">
+        <h2 class="section-heading">Essay</h2>
+        <p class="issue-note">[ed. page added December 26, 2026]</p>
+
+        <div class="entry-archive-section">
+          <article class="entry-block" id="nightingale-in-the-crossfire">
+            <h3>The Nightingale in the Crossfire: How Sentimental Raï Held Algeria Together Through the Black Decade</h3>
+            <p class="entry-dateline">Posted by ockfeld @ December 26, 2026</p>
+            <div class="entry-content">
+              <p>When a nation is caught between an authoritarian military apparatus and an uncompromising armed insurgency, public space is always the first casualty. During Algeria’s 1990s &quot;Black Decade,&quot; following the annulment of the January 1992 elections, everyday life fractured under curfews, military checkpoints, targeted assassinations, and rural massacres. In a society still carrying the unhealed scars of 132 years of brutal French settler colonialism and a devastating war of independence, the civil war threatened to dissolve the basic social trust that allows people to coexist.</p>
+              <p>Yet Algeria did not collapse into total social atomization. Alongside political resilience and family solidarity, an unexpected cultural force acted as an emotional shock absorber for millions of people: <em>raï sentimental</em>—or &quot;Raï love.&quot; Spearheaded by the Oran-born prodigy Cheb Hansi and sustained through exile and grief by Cheb Nasro and their peers, sentimental Raï created an invisible, intimate sanctuary where Algerians could still feel human, vulnerable, and connected when stepping outside the front door could be fatal.</p>
+
+              <h4 class="entry-subhead">The Architecture of Intimacy: Cheb Hasni and the Birth of &quot;Raï Love&quot;</h4>
+              <p>Born Hasni Chakroun in Oran’s working-class Gambetta neighborhood in 1968, Cheb Hasni came of age in a port city defined by cultural hybridity and youth frustration. Traditional Raï had long been the rebellious music of Oran’s cabarets and marginalized <em>cheikhas</em>—loud, percussive, and unsparing in its depictions of alcohol, desire, and social transgression. When Hasni emerged in the late 1980s, beginning with his provocative 1987 duet &quot;El Baraka&quot; alongside Chaba Zahouania, he possessed the raw credibility of that underground world.</p>
+              <p>What made Hasni revolutionary, however, was his decision to turn the volume down on bravado and turn it up on heartbreak. Earning the nicknames <em>Le Rossignol du Raï</em> (&quot;The Nightingale of Raï&quot;) and the &quot;King of Sentimental Music,&quot; Hasni stripped away macho posturing. Over lush, synth-driven arrangements and rolling North African rhythms, his fragile, soaring tenor sang openly of broken engagements, forbidden romance, marital strain, divorce, and the quiet ache of young men who had no jobs, no visas, and no future.</p>
+              <p>Between 1986 and 1994, Hasni recorded more than a hundred cassettes—an astonishing output that turned cheap magnetic tape into an informal national nervous system. On tracks like &quot;Baida Mon Amour,&quot; &quot;Madenitch Net Ferkou,&quot; and &quot;El Visa,&quot; he captured the exact emotional register of Algerian youth. Crucially, he sang in <em>Francarabe</em>—the lived, everyday braid of Algerian Darija and French. In a country still wrestling with the colonial weight of the French language, Hasni’s code-switching stripped French of its institutional coldness, folding it into local Arabic slang so it could carry domestic tenderness and personal sorrow.</p>
+              <p>To both the state censors and the rising fundamentalist movement, Hasni’s music was intolerable. Ideologues on every side demanded discipline, sacrifice, and ideological purity; Hasni offered softness, mixed-gender concerts, and the radical proposition that an ordinary person’s private heartbreak mattered. His July 5, 1993 concert in Algiers—performed on Algeria’s Independence Day before more than 150,000 people—became a watershed moment, proving that millions of young Algerians preferred a love song over a call to arms.</p>
+
+              <h4 class="entry-subhead">September 29, 1994: Murder and Collective Defiance</h4>
+              <p>By 1994, the civil war had entered its first major spike in bloodshed, as the Armed Islamic Group (GIA) expanded its campaign of terror to target journalists, intellectuals, playwrights, and musicians. Despite receiving repeated death threats and sending his wife and young son to safety in France, Hasni refused to leave Oran, insisting that he belonged among the people who listened to him.</p>
+              <p>On September 29, 1994, at just 26 years old, Hasni was gunned down outside his family’s home in Gambetta—approached by assassins posing as fans who shook his hand before shooting him.</p>
+              <p>The killers intended to silence Raï and terrorize Algerian youth into submission. Instead, Hasni’s assassination triggered one of the largest spontaneous outpourings of public grief in modern Algerian history. Tens of thousands of mourners flooded the streets of Oran for his funeral, weeping openly and chanting his lyrics in open defiance of the armed groups watching from the shadows. In death, the Nightingale of Raï became a symbol of civilian refusal: a reminder that bullets could kill a singer, but they could not extinguish the emotional life of a generation.</p>
+
+              <h4 class="entry-subhead">Carrying the Torch Through Darkness: Cheb Nasro and the Politics of Tenderness</h4>
+              <p>If Cheb Hasni lit the fuse of sentimental Raï, his close friend and artistic counterpart Cheb Nasro—alongside contemporaries like Cheb Mami, Cheb Khaled, Cheba Zahouania, and Cheb Akil—ensured that the flame survived the darkest years of the war.</p>
+              <p>Emerging in the late 1980s and hitting his stride in the mid-1990s, Nasro shared Hasni’s gift for transforming simple synth melodies into vessels of overwhelming vulnerability. Songs like &quot;N&#x27;direk Amour,&quot; &quot;Mahanti,&quot; and his synth-drenched reimagining of the Chaabi classic &quot;Bahr El Toufan&quot; became essential listening during the worst stretches of the conflict. In &quot;N&#x27;direk Amour,&quot; when Nasro moves seamlessly from &quot;N&#x27;direk amour, ça fait plaisir&quot; into &quot;Mais allah ghaleb, c&#x27;est pas facile&quot;, he articulates the exact psychological survival mechanism of the 1990s: holding onto affection even when history and circumstance make happiness nearly impossible.</p>
+              <p>As assassinations continued—claiming pioneering Raï producer Rachid Baba Ahmed in Oran in February 1995, alongside Kabyle singer Maâtoub Lounès in 1998—live music inside Algeria became almost impossible. Many surviving stars, including Khaled, Mami, and eventually Nasro himself, were forced into exile in France or North America. Yet the music continued to flow back into Algeria through dubbed cassettes, satellite broadcasts, and diaspora networks:</p>
+              <ul class="entry-list">
+                <li><span class="bullet-title">Preserving a private refuge.</span> When curfews emptied the streets at dusk, listening to Nasro or Hasni behind closed doors in Algiers, Oran, or Constantine created a mental perimeter that neither the military nor the militias could breach. Within those four walls, the war paused.</li>
+                <li><span class="bullet-title">Validating grief without requiring politics.</span> State media sanitized the conflict, while extremist communiqués glorified death. Sentimental Raï gave people a third space—a safe way to cry for lost loved ones, vanished neighbors, and stolen youth under the cover of romantic heartbreak.</li>
+                <li><span class="bullet-title">Binding the homeland to the diaspora.</span> As hundreds of thousands of Algerians fled abroad—culminating in landmark exile gatherings like the 1998 <em>1, 2, 3 Soleil</em> concert in Paris featuring Khaled, Rachid Taha, and Faudel—sentimental Raï kept families separated by the Mediterranean tethered to the same emotional frequency.</li>
+              </ul>
+
+              <h4 class="entry-subhead">Why Softness Endured</h4>
+              <p>Looking back at the 1990s, it is easy to view political history solely through treaties, elections, and military campaigns. Yet societies survive civil wars not only through institutions, but through the quiet habits that keep people from turning into stone.</p>
+              <p>By insisting on the primacy of love, regret, and human fragility in the middle of a merciless war, Cheb Hasni, Cheb Nasro, and the sentimental Raï generation performed an act of profound cultural preservation. They took a fractured linguistic inheritance—Arabic, Tamazight, and colonial French—and braided it into lullabies for a wounded nation. Every time a cassette clicked into a player in a darkened living room or a shared taxi during the Black Decade, those voices delivered a quiet, stubborn message: we are still capable of tenderness, and therefore we are still alive.</p>
+            </div>
+          </article>
+
+          <article class="entry-block" id="companion-listening-guide">
+            <h3>Companion Listening Guide: Sentimental Raï (1987–1998)</h3>
+            <div class="entry-content">
+              <p>This companion listening guide traces the arc of sentimental Raï (<em>raï love</em>) from 1988 to 1998, moving from its pre-war underground beginnings in Oran through the darkest years of the Black Decade and into exile.</p>
+
+              <h4 class="entry-subhead">1. The Blueprint &amp; Pre-War Intimacy (1987–1991)</h4>
+              <p>Before the elections were canceled in early 1992, young singers in Oran began softening Raï’s rough cabaret edges into lush, synth-heavy ballads about heartbreak, visa restrictions, and everyday youth frustration.</p>
+              <ul class="entry-list">
+                <li><span class="bullet-title">Cheb Hasni &amp; Chaba Zahouania – &quot;El Baraka&quot; (1987)</span>
+                  <ul class="entry-list">
+                    <li><em>Why it matters:</em> The provocative, stripped-back duet that catapulted both artists into stardom. Recorded raw with heavy percussion and hypnotic synth lines, it scandalized conservative authorities while establishing Hasni’s vocal vulnerability alongside Zahouania’s smoky, commanding delivery.</li>
+                  </ul>
+                </li>
+                <li><span class="bullet-title">Cheb Hasni – &quot;Baida Mon Amour&quot; (c. 1988–1989)</span>
+                  <ul class="entry-list">
+                    <li><em>Why it matters:</em> One of the defining templates of <em>raï sentimental</em>. Hasni’s soaring, almost weeping tenor glides over a steady drum-machine pulse, blending Darija and French to turn a straightforward love song into an emblem of youthful devotion.</li>
+                  </ul>
+                </li>
+                <li><span class="bullet-title">Cheb Hasni – &quot;El Visa&quot; (1991)</span>
+                  <ul class="entry-list">
+                    <li><em>Why it matters:</em> Recorded right before the outbreak of the civil war, when economic collapse and tightening European border policies trapped millions of young Algerians at home. Hasni captures the suffocating feeling of watching loved ones leave across the Mediterranean while remaining stuck behind.</li>
+                  </ul>
+                </li>
+              </ul>
+
+              <h4 class="entry-subhead">2. Tenderness Under Siege (1992–1994)</h4>
+              <p>As Algeria descended into civil war and militant groups began issuing death threats against musicians, sentimental Raï retreated from public venues into private bedrooms, shared taxis, and bootleg cassette dubs.</p>
+              <ul class="entry-list">
+                <li><span class="bullet-title">Cheb Hasni – &quot;Madenitch Net Ferkou&quot; (c. 1992–1993)</span>
+                  <ul class="entry-list">
+                    <li><em>Why it matters:</em> Translating roughly to &quot;I never thought we would separate,&quot; this track exemplifies the quiet, domestic grief that resonated with listeners living under nightly curfews. Its gentle keyboard melody offered a private sanctuary where sorrow didn&#x27;t need a political label.</li>
+                  </ul>
+                </li>
+                <li><span class="bullet-title">Cheb Nasro – &quot;N&#x27;direk Amour&quot; (c. 1993–1994)</span>
+                  <ul class="entry-list">
+                    <li><em>Why it matters:</em> A masterclass in Francarabe emotional realism. Moving effortlessly between &quot;N&#x27;direk amour, ça fait plaisir&quot; and &quot;Mais allah ghaleb, c&#x27;est pas facile&quot;, Nasro articulates the psychological reality of loving someone when war and circumstance make the future impossible.</li>
+                  </ul>
+                </li>
+                <li><span class="bullet-title">Cheb Hasni – &quot;Matabkich (Hada Maktoubi)&quot; (1994)</span>
+                  <ul class="entry-list">
+                    <li><em>Why it matters:</em> Released the year Hasni was assassinated in Oran, &quot;Don&#x27;t Cry (This Is My Destiny)&quot; took on an unbearable, prophetic weight after September 29, 1994. Mourners chanted its lines in the streets during his funeral, turning a farewell ballad into a collective elegy for a stolen generation.</li>
+                  </ul>
+                </li>
+              </ul>
+
+              <h4 class="entry-subhead">3. Grief, Exile, and Survival (1995–1998)</h4>
+              <p>Following Hasni’s murder and the 1995 assassination of pioneering producer Rachid Baba Ahmed, surviving voices carried the sound abroad—keeping the emotional thread unbroken between Algerians at home and the growing diaspora in France and North America.</p>
+              <ul class="entry-list">
+                <li><span class="bullet-title">Cheb Nasro – &quot;Mahanti&quot; (1995)</span>
+                  <ul class="entry-list">
+                    <li><em>Why it matters:</em> Meaning &quot;My Ordeal&quot; or &quot;My Torment,&quot; Nasro’s mid-1990s recordings carried the torch directly after Hasni’s death. His unhurried, aching phrasing gave listeners a way to mourn both personal heartbreak and national trauma without uttering a single political slogan.</li>
+                  </ul>
+                </li>
+                <li><span class="bullet-title">Cheb Mami – &quot;Meli Meli&quot; (1998)</span>
+                  <ul class="entry-list">
+                    <li><em>Why it matters:</em> Recording from exile in France after fleeing Algeria in the late 1980s, Mami—nicknamed The Prince of Raï—paired classical Arabic vocal ornamentation with glossy international production, proving that Algerian longing could travel globally without losing its soul.</li>
+                  </ul>
+                </li>
+                <li><span class="bullet-title">Khaled, Rachid Taha &amp; Faudel – &quot;Abdel Kader&quot; (Live at 1, 2, 3 Soleil, 1998)</span>
+                  <ul class="entry-list">
+                    <li><em>Why it matters:</em> Recorded in Paris just as the worst wave of massacres in Algeria began to subside, this landmark live performance brought three generations of exiled and diaspora Raï together before an ecstatic crowd—turning a traditional spiritual invocation into a triumphant celebration of Algerian survival.</li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="zine-footer">
+        <div>
+          Source: <a href="https://omma-stjarna.blogspot.com/" target="_blank" rel="noopener">omma-stjarna.blogspot.com</a> |
+          Hosted by: <a href="https://ockfeld.github.io/report/" target="_blank" rel="noopener">THE OCKFELD INSTITUTE</a> |
+          <span style="color: #ffffff;">Visitor count:</span> <span style="color: #aa0069;">4.632</span>
+        </div>
+        <div style="margin-top: 4px;">
+          All entries © 2026 Också Stewart (ockfeld).
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("font-toggle");
+      var hoverBtn = document.getElementById("hover-toggle");
+      var roamer = document.getElementById("mangapunksai-roamer");
+
+      var roamerEnabled = false;
+
+      var ROAMER_WIDTH = 25;
+      var ROAMER_HEIGHT = 27;
+
+      var prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var rafId = null;
+      var lastTime = null;
+      var x = 40;
+      var y = 60;
+      var vx = 115;
+      var vy = 92;
+      var flutterSpeed = 7.5;
+      var flutterAmp = 6;
+      var tiltAmp = 5;
+      var flutterPhase = 0;
+
+      var maneuverCycle = ["spin", "zigzag", "hop", null];
+      var maneuverIndex = 0;
+      var maneuver = maneuverCycle[0];
+      var maneuverTime = 0;
+      var maneuverDuration = 0.85;
+
+      function getManeuverDuration(mode) {
+        if (mode === "spin") return 0.85;
+        if (mode === "zigzag") return 1.1;
+        if (mode === "hop") return 0.9;
+        return 0;
+      }
+
+      function cycleManeuverOnBounce() {
+        maneuverIndex = (maneuverIndex + 1) % maneuverCycle.length;
+        maneuver = maneuverCycle[maneuverIndex];
+        maneuverTime = 0;
+        maneuverDuration = getManeuverDuration(maneuver);
+      }
+
+      function resetManeuverState() {
+        maneuverIndex = 0;
+        maneuver = maneuverCycle[0];
+        maneuverTime = 0;
+        maneuverDuration = getManeuverDuration(maneuver);
+      }
+
+      function randomizeRoamPath() {
+        var angle = Math.random() * Math.PI * 2;
+        var speed = 95 + Math.random() * 65;
+        var nvx = Math.cos(angle) * speed;
+        var nvy = Math.sin(angle) * speed;
+
+        if (Math.abs(nvx) < 48) nvx = (nvx < 0 ? -1 : 1) * 48;
+        if (Math.abs(nvy) < 48) nvy = (nvy < 0 ? -1 : 1) * 48;
+
+        vx = nvx;
+        vy = nvy;
+        flutterSpeed = 6.5 + Math.random() * 4.5;
+        flutterAmp = 4 + Math.random() * 5;
+        tiltAmp = 3 + Math.random() * 5;
+        flutterPhase = Math.random() * Math.PI * 2;
+        resetManeuverState();
+      }
+
+      function isRoamerActive() {
+        return roamerEnabled && !prefersReducedMotion;
+      }
+
+      function clampToViewport() {
+        if (!roamer) return;
+        var maxX = Math.max(0, window.innerWidth - ROAMER_WIDTH);
+        var maxY = Math.max(0, window.innerHeight - ROAMER_HEIGHT);
+
+        if (x > maxX) {
+          x = maxX;
+          vx = -Math.abs(vx);
+        } else if (x < 0) {
+          x = 0;
+          vx = Math.abs(vx);
+        }
+
+        if (y > maxY) {
+          y = maxY;
+          vy = -Math.abs(vy);
+        } else if (y < 0) {
+          y = 0;
+          vy = Math.abs(vy);
+        }
+      }
+
+      function stepRoamer(timestamp) {
+        if (!roamer || !isRoamerActive()) {
+          rafId = null;
+          lastTime = null;
+          return;
+        }
+
+        if (lastTime === null) {
+          lastTime = timestamp;
+        }
+        var dt = Math.min((timestamp - lastTime) / 1000, 0.05);
+        lastTime = timestamp;
+
+        var maxX = Math.max(0, window.innerWidth - ROAMER_WIDTH);
+        var maxY = Math.max(0, window.innerHeight - ROAMER_HEIGHT);
+
+        flutterPhase += dt * flutterSpeed;
+        var flutterOffset = Math.sin(flutterPhase) * flutterAmp;
+        var tiltDeg = Math.cos(flutterPhase) * tiltAmp;
+        var extraSpinDeg = 0;
+        var moveVx = vx;
+        var moveVy = vy;
+
+        if (maneuver !== null) {
+          maneuverTime += dt;
+          var progress = Math.min(1, maneuverTime / maneuverDuration);
+
+          if (maneuver === "spin") {
+            extraSpinDeg = progress * 360;
+          } else if (maneuver === "zigzag") {
+            moveVx = -vx * 1.15;
+            moveVy = vy + Math.sin(progress * Math.PI * 4) * 140;
+            tiltDeg = Math.sin(progress * Math.PI * 6) * 28;
+          } else if (maneuver === "hop") {
+            flutterOffset += -Math.sin(progress * Math.PI) * 34;
+            tiltDeg = Math.cos(progress * Math.PI * 2) * 18;
+          }
+
+          if (maneuverTime >= maneuverDuration) {
+            maneuver = null;
+            maneuverTime = 0;
+          }
+        }
+
+        x += moveVx * dt;
+        y += moveVy * dt;
+
+        var bounced = false;
+
+        if (x <= 0) {
+          x = 0;
+          vx = Math.abs(vx);
+          bounced = true;
+        } else if (x >= maxX) {
+          x = maxX;
+          vx = -Math.abs(vx);
+          bounced = true;
+        }
+
+        if (y <= 0) {
+          y = 0;
+          vy = Math.abs(vy);
+          bounced = true;
+        } else if (y >= maxY) {
+          y = maxY;
+          vy = -Math.abs(vy);
+          bounced = true;
+        }
+
+        if (bounced) {
+          cycleManeuverOnBounce();
+        }
+
+        var drawY = Math.min(maxY, Math.max(0, y + flutterOffset));
+        var facingScale = moveVx < 0 ? -1 : 1;
+
+        roamer.style.transform =
+          "translate3d(" + x.toFixed(1) + "px, " + drawY.toFixed(1) + "px, 0) " +
+          "scaleX(" + facingScale + ") rotate(" + (tiltDeg + extraSpinDeg).toFixed(1) + "deg)";
+
+        rafId = window.requestAnimationFrame(stepRoamer);
+      }
+
+      function syncRoamer() {
+        if (!roamer) return;
+        var active = isRoamerActive();
+        document.body.classList.toggle("show-mangapunksai", active);
+
+        if (active) {
+          clampToViewport();
+          if (rafId === null) {
+            lastTime = null;
+            rafId = window.requestAnimationFrame(stepRoamer);
+          }
+        } else {
+          resetManeuverState();
+          if (rafId !== null) {
+            window.cancelAnimationFrame(rafId);
+            rafId = null;
+            lastTime = null;
+          }
+        }
+      }
+
+      function setRoamerEnabled(enabled) {
+        roamerEnabled = Boolean(enabled);
+        if (hoverBtn) {
+          hoverBtn.classList.toggle("active", roamerEnabled);
+          hoverBtn.setAttribute("aria-pressed", roamerEnabled ? "true" : "false");
+        }
+        syncRoamer();
+      }
+
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var enabled = document.body.classList.toggle("use-ms-gothic");
+          btn.classList.toggle("active", enabled);
+          btn.setAttribute("aria-pressed", enabled ? "true" : "false");
+          if (enabled) {
+            setRoamerEnabled(true);
+          }
+        });
+      }
+
+      if (hoverBtn) {
+        hoverBtn.addEventListener("click", function () {
+          var nextEnabled = !roamerEnabled;
+
+          if (nextEnabled) {
+            randomizeRoamPath();
+          }
+
+          setRoamerEnabled(nextEnabled);
+        });
+      }
+
+      window.addEventListener("resize", function () {
+        if (isRoamerActive()) {
+          clampToViewport();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
