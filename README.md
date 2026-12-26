@@ -35,7 +35,7 @@ Static archive journal and personal writing repository by Också Stewart (`ockfe
 
 ## Related Links
 
-- [Blogspot](https://omma-stjarna.blogspot.com/)
+- [ömma stjärna, min älskade Blogspot](https://omma-stjarna.blogspot.com/)
 - [The Ockfeld Method](https://ockfeld.github.io/method/)
 - [oförmöget komplex (public collection)](https://ockfeld.github.io/komplex/)
 - [oförmöget komplex (private collection)](https://ockfeld.github.io/komp.system/)
