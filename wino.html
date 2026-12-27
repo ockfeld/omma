@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Son of Wino — George Carlin &amp; the Permanent Frequency of Distraction</title>
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+  <link rel="preload" href="assets/MS-Gothic.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: "OckfeldMSGothic";
+      src: url("assets/MS-Gothic.woff2") format("woff2");
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "OckfeldMSGothic";
+      src: url("assets/MS-Gothic.woff2") format("woff2");
+      font-weight: bold;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      max-width: 100%;
+      overflow-x: clip;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      display: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px 20px 36px 20px;
+      max-width: 100%;
+      overflow-x: clip;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      background-color: #160936;
+      background-image: url("assets/background.gif");
+      background-repeat: repeat;
+      background-position: top left;
+      color: #ffffff;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    .zine-layout {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 205px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .left-sidebar {
+      min-width: 0;
+      text-align: center;
+    }
+
+    .sidebar-graphic {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto 12px auto;
+    }
+
+    .sidebar-title {
+      margin: 0 0 6px 0;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 20px;
+      font-weight: bold;
+      font-style: italic;
+      color: #aa0069;
+      line-height: 1.2;
+    }
+
+    .sidebar-subtitle {
+      margin: 0 0 14px 0;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 16px;
+      font-weight: bold;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .sidebar-blurb {
+      margin: 0 0 18px 0;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 16px;
+      line-height: 1.45;
+      color: #f3ecff;
+      text-align: center;
+    }
+
+    .sidebar-nav {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .sidebar-nav li {
+      margin-bottom: 12px;
+    }
+
+    .sidebar-nav a {
+      color: #aa0069;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 16px;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+    .sidebar-nav a:hover,
+    .sidebar-nav a:focus {
+      color: #ff33a8;
+    }
+
+    .main-column {
+      min-width: 0;
+    }
+
+    .issue-header {
+      margin-bottom: 18px;
+    }
+
+    .issue-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 8px 0;
+    }
+
+    .issue-line {
+      margin: 0;
+      font-family: "MS Gothic", "ＭＳ ゴシック", "OckfeldMSGothic", monospace;
+      font-size: 12px;
+      font-weight: bold;
+      color: #ffffff;
+      letter-spacing: 0.02em;
+    }
+
+    .font-toggle-btn {
+      background: transparent;
+      color: #aa0069;
+      border: 1px solid #aa0069;
+      padding: 2px 8px;
+      font-family: "MS Gothic", "ＭＳ ゴシック", "OckfeldMSGothic", monospace;
+      font-size: 12px;
+      line-height: 1.3;
+      cursor: pointer;
+    }
+
+    .font-toggle-btn:hover,
+    .font-toggle-btn:focus {
+      color: #ff33a8;
+      border-color: #ff33a8;
+      outline: none;
+    }
+
+    .font-toggle-btn.active {
+      background-color: rgba(170, 0, 105, 0.2);
+    }
+
+    body.use-ms-gothic,
+    body.use-ms-gothic * {
+      font-family: "MS Gothic", "ＭＳ ゴシック", "OckfeldMSGothic", monospace !important;
+      font-style: normal !important;
+    }
+
+    body.use-ms-gothic {
+      font-size: 12px;
+    }
+
+    body.use-ms-gothic .sidebar-title {
+      font-size: 14px;
+      font-style: normal;
+    }
+
+    body.use-ms-gothic .sidebar-subtitle,
+    body.use-ms-gothic .sidebar-blurb,
+    body.use-ms-gothic .sidebar-nav a,
+    body.use-ms-gothic .issue-line,
+    body.use-ms-gothic .font-toggle-btn,
+    body.use-ms-gothic .entry-content,
+    body.use-ms-gothic .entry-subhead,
+    body.use-ms-gothic .zine-footer {
+      font-size: 12px;
+      font-style: normal;
+    }
+
+    body.use-ms-gothic .section-heading {
+      font-size: 14px;
+      font-style: normal;
+    }
+
+    body.use-ms-gothic .essay-title {
+      font-size: 14px;
+      font-style: normal;
+    }
+
+    body.use-ms-gothic .issue-note,
+    body.use-ms-gothic .entry-dateline {
+      font-size: 12px;
+      font-style: normal;
+    }
+
+    .mangapunksai-roamer {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 25px;
+      height: 27px;
+      z-index: 999;
+      pointer-events: none;
+      user-select: none;
+      image-rendering: pixelated;
+    }
+
+    body.show-mangapunksai .mangapunksai-roamer {
+      display: block;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body.show-mangapunksai .mangapunksai-roamer {
+        display: none;
+      }
+    }
+
+    .section-heading {
+      margin: 22px 0 8px 0;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 22px;
+      font-weight: bold;
+      font-style: italic;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .issue-note {
+      margin: 0 0 16px 0;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 14px;
+      font-style: italic;
+      color: #e6dcf7;
+    }
+
+    .entry-archive-section {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(170, 0, 105, 0.45);
+    }
+
+    .entry-block {
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+    }
+
+    .essay-title {
+      margin: 0 0 6px 0;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 18px;
+      font-weight: bold;
+      color: #aa0069;
+    }
+
+    .entry-dateline {
+      margin: 0 0 14px 0;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 14px;
+      font-style: italic;
+      color: #e6dcf7;
+    }
+
+    .entry-content {
+      margin: 0;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 16px;
+      color: #ffffff;
+    }
+
+    .entry-content p {
+      margin: 0 0 14px 0;
+    }
+
+    .entry-subhead {
+      margin: 22px 0 8px 0;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 16px;
+      font-weight: bold;
+      color: #aa0069;
+    }
+
+    .zine-footer {
+      margin-top: 26px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(170, 0, 105, 0.45);
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 16px;
+      color: #e6dcf7;
+    }
+
+    .zine-footer a {
+      color: #aa0069;
+      text-decoration: underline;
+    }
+
+    .zine-footer a:hover,
+    .zine-footer a:focus {
+      color: #ff33a8;
+    }
+
+    @media (max-width: 760px) {
+      body {
+        padding: 12px 14px 28px 14px;
+      }
+
+      .zine-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .sidebar-nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px 14px;
+      }
+
+      .sidebar-nav li {
+        margin-bottom: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <img id="mangapunksai-roamer" class="mangapunksai-roamer" src="assets/mangapunksai.gif" width="25" height="27" alt="" aria-hidden="true">
+
+  <div class="zine-layout">
+    <aside class="left-sidebar" aria-label="Site Navigation and Notes">
+      <img class="sidebar-graphic" src="assets/graphic.gif" alt="Archive emblem graphic">
+      <h2 class="sidebar-title">ömma stjärna, min älskade</h2>
+      <p class="sidebar-subtitle">Också Stewart's<br>Archive Journal.</p>
+
+      <p class="sidebar-blurb">
+        Essays, letters, poems, and reflections gathered by Också.
+      </p>
+
+      <ul class="sidebar-nav">
+        <li><a href="index.html">Index</a></li>
+        <li><a href="https://ockfeld.github.io/method/" target="_blank" rel="noopener">The Ockfeld Method</a></li>
+        <li><a href="https://ockfeld.github.io/komplex/" target="_blank" rel="noopener">oförmöget komplex [public]</a></li>
+        <li><a href="https://ockfeld.github.io/komp.system/" target="_blank" rel="noopener">oförmöget komplex [private]</a></li>
+        <li><a href="essay.html">The Nightingale in the Crossfire</a></li>
+        <li><a href="https://omma-stjarna.blogspot.com/" target="_blank" rel="noopener">ömma stjärna, min älskade Blogspot</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-column">
+      <header class="issue-header">
+        <div class="issue-header-row">
+          <p class="issue-line">December 2026 ~ Archive Edition ~ ömma stjärna, min älskade</p>
+          <button type="button" id="font-toggle" class="font-toggle-btn" aria-pressed="false">ms gothic</button>
+          <button type="button" id="hover-toggle" class="font-toggle-btn" aria-pressed="false">roamer</button>
+        </div>
+      </header>
+
+      <section id="essay" aria-label="Essay">
+        <h2 class="section-heading">Son of Wino</h2>
+        <p class="issue-note">[ed. page added December 27, 2026]</p>
+
+        <div class="entry-archive-section">
+          <article class="entry-block">
+            <h3 class="essay-title">Static on the Dial: How George Carlin Perfected Stand-Up in &#x27;Son of Wino&#x27;</h3>
+            <p class="entry-dateline">Posted by ockfeld @ December 27, 2026</p>
+            <div class="entry-content">
+              <p>To understand why George Carlin’s 1972 routine &quot;Son of Wino&quot; is a near-perfect piece of stand-up comedy, you first have to tune the dial back to 1966.</p>
+
+              <p>On his debut album, <em>Take-Offs and Put-Ons</em>, a clean-cut, suit-and-tie Carlin introduced &quot;Wonderful WINO (Top-40 Disc Jockey).&quot; At that stage in his career, Carlin was the ultimate mainstream mimic—a former radio announcer himself (having worked at KJOE in Shreveport and KXOL in Fort Worth) who knew the exact cadence, breath control, and hollow enthusiasm of mid-century broadcasting. The 1966 sketch was a dazzling feat of vocal gymnastics. Carlin slipped effortlessly between the breathless, alliterative patter of &quot;Wild Wooly&quot; Willy West, pre-packaged station jingles, reverb-heavy promotional drops, and syrupy Top-40 transitions. It was sharp, affectionate parody: a portrait of radio as a harmless, slightly absurd noise machine designed to fill the silence between pop singles.</p>
+
+              <p>Six years later, on his 1972 breakthrough album <em>FM &amp; AM</em>, Carlin returned to the airwaves with &quot;Son of Wino.&quot; By 1972, everything had changed—both in American culture and in George Carlin. Having shed his nightclub suit for a beard, long hair, and a countercultural ethos, Carlin wasn't just doing impressions anymore; he was dissecting the machinery of mass communication. &quot;Son of Wino&quot; is a masterpiece precisely because it fuses his unmatched technical virtuosity from 1966 with a sharper, deadpan satirical edge, turning a radio parody into a surgical critique of how media manufactures urgency, false intimacy, and consumer compliance.</p>
+
+              <h4 class="entry-subhead">1. Structural Density and Rhythmic Command</h4>
+
+              <p>Most stand-up comedy relies on a familiar setup-punchline rhythm, pausing for laughter before moving to the next premise. &quot;Son of Wino&quot; rejects that pacing entirely, operating instead like a piece of avant-garde percussion or a tightly arranged big-band chart.</p>
+
+              <p>Carlin acts as a one-man broadcast console. Using nothing but a microphone and his voice, he reproduces the entire ecosystem of early-1970s AM radio: the compressed vocal timbre of the DJ, the artificial echo of the station ID, the chirpy commercial jingles, the urgent staccato of the &quot;rip-and-read&quot; newsman, and the dead-air clicks of cart machines firing in sequence. There are no wasted syllables. Every transitional phrase—whether it is a bogus time check, a weather forecast delivered with apocalyptic gravity, or a hyper-specific sponsor read—serves both as a standalone joke and as a rhythmic bridge to the next beat. The audience doesn't just laugh at the jokes; they get swept up in the sheer kinetic momentum of the performance.</p>
+
+              <h4 class="entry-subhead">2. The Evolution from Parody to Subversion</h4>
+
+              <p>What elevates &quot;Son of Wino&quot; above the 1966 original is its psychological bite. In &quot;Wonderful WINO,&quot; the joke is simply that DJs talk fast and use silly alliteration (&quot;one hundred and one wild and wooly wedges of wax&quot;). In &quot;Son of Wino,&quot; Carlin exposes the underlying absurdity of what the radio is actually doing to the listener's brain.</p>
+
+              <p>Consider how Carlin skewers the manufactured intimacy of Top-40 radio. The DJ speaks to millions of isolated commuters as if they are personal friends, using forced slang and manic cheerfulness to mask the fact that the entire broadcast is a commercial delivery system. Carlin juxtaposes this relentless, synthetic positivity with the grim banality of the news and the predatory nature of advertising. When the routine shifts seamlessly from a breathless plug for a local car dealership or acne cream straight into a two-sentence summary of a global tragedy—delivered in the exact same upbeat tempo before snapping back into a pop jingle—Carlin reveals the moral anesthesia of modern media without ever having to preach about it. He lets the juxtaposition do the heavy lifting.</p>
+
+              <h4 class="entry-subhead">3. Linguistic Precision and the Architecture of Nonsense</h4>
+
+              <p>&quot;Son of Wino&quot; also marks a crucial bridge between Carlin the impressionist and Carlin the linguistic philosopher. Throughout the bit, you can hear his lifelong obsession with how words are abused, inflated, and emptied of meaning.</p>
+
+              <p>The DJs in &quot;Son of Wino&quot; don't communicate information; they deploy buzzwords, clichés, and sonic filler. Carlin highlights the sheer emptiness of radio catchphrases, weather jargon, and commercial superlatives by stacking them until they collapse under their own weight. By exaggerating the cadence of broadcast speech just a fraction past reality, he makes the listener suddenly aware of how strange real radio actually sounds. Once you have heard Carlin’s WINO broadcast, it becomes nearly impossible to listen to an actual Top-40 DJ, a traffic reporter, or a local commercial without hearing the invisible strings Carlin just pulled back.</p>
+
+              <h4 class="entry-subhead">4. The Bridge Between FM and AM</h4>
+
+              <p>Finally, &quot;Son of Wino&quot; is a triumph of context. It sits on <em>FM &amp; AM</em>, an album explicitly structured around the cultural divide of the early 1970s: the straight, commercial, hyper-compressed world of AM radio versus the laid-back, album-oriented, countercultural space of FM.</p>
+
+              <p>By placing &quot;Son of Wino&quot; on the AM side of the record, Carlin gave his older, mainstream fans the high-wire vocal impressionism they loved from <em>Take-Offs and Put-Ons</em>, while simultaneously signaling to his new counterculture audience that he saw right through the establishment's noise. It proved that Carlin didn't have to abandon his foundational skills to reinvent himself; instead, he weaponized his old craft to critique the very world he used to entertain.</p>
+
+              <p>Decades later, AM Top-40 radio has largely been replaced by algorithmic playlists, podcasts, and 24-hour cable news, yet &quot;Son of Wino&quot; hasn't aged a day. The technology has changed, but the frantic, hollow cadence of media trying to keep our attention at all costs remains identical. Carlin didn't just capture a bygone era of broadcasting—he captured the permanent frequency of modern distraction.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="zine-footer">
+        <div>
+          Source: <a href="https://omma-stjarna.blogspot.com/" target="_blank" rel="noopener">omma-stjarna.blogspot.com</a> |
+          Hosted by: <a href="https://ockfeld.github.io/report/" target="_blank" rel="noopener">THE OCKFELD INSTITUTE</a> |
+          <span style="color: #ffffff;">Visitor count:</span> <span style="color: #aa0069;">4.632</span>
+        </div>
+        <div style="margin-top: 4px;">
+          All entries © 2026 Också Stewart (ockfeld).
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("font-toggle");
+      var hoverBtn = document.getElementById("hover-toggle");
+      var roamer = document.getElementById("mangapunksai-roamer");
+
+      var roamerEnabled = false;
+
+      var ROAMER_WIDTH = 25;
+      var ROAMER_HEIGHT = 27;
+
+      var prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var rafId = null;
+      var lastTime = null;
+      var x = 40;
+      var y = 60;
+      var vx = 115;
+      var vy = 92;
+      var flutterSpeed = 7.5;
+      var flutterAmp = 6;
+      var tiltAmp = 5;
+      var flutterPhase = 0;
+
+      var maneuverCycle = ["spin", "zigzag", "hop", null];
+      var maneuverIndex = 0;
+      var maneuver = maneuverCycle[0];
+      var maneuverTime = 0;
+      var maneuverDuration = 0.85;
+
+      function getManeuverDuration(mode) {
+        if (mode === "spin") return 0.85;
+        if (mode === "zigzag") return 1.1;
+        if (mode === "hop") return 0.9;
+        return 0;
+      }
+
+      function cycleManeuverOnBounce() {
+        maneuverIndex = (maneuverIndex + 1) % maneuverCycle.length;
+        maneuver = maneuverCycle[maneuverIndex];
+        maneuverTime = 0;
+        maneuverDuration = getManeuverDuration(maneuver);
+      }
+
+      function resetManeuverState() {
+        maneuverIndex = 0;
+        maneuver = maneuverCycle[0];
+        maneuverTime = 0;
+        maneuverDuration = getManeuverDuration(maneuver);
+      }
+
+      function randomizeRoamPath() {
+        var angle = Math.random() * Math.PI * 2;
+        var speed = 95 + Math.random() * 65;
+        var nvx = Math.cos(angle) * speed;
+        var nvy = Math.sin(angle) * speed;
+
+        if (Math.abs(nvx) < 48) nvx = (nvx < 0 ? -1 : 1) * 48;
+        if (Math.abs(nvy) < 48) nvy = (nvy < 0 ? -1 : 1) * 48;
+
+        vx = nvx;
+        vy = nvy;
+        flutterSpeed = 6.5 + Math.random() * 4.5;
+        flutterAmp = 4 + Math.random() * 5;
+        tiltAmp = 3 + Math.random() * 5;
+        flutterPhase = Math.random() * Math.PI * 2;
+        resetManeuverState();
+      }
+
+      function isRoamerActive() {
+        return roamerEnabled && !prefersReducedMotion;
+      }
+
+      function clampToViewport() {
+        if (!roamer) return;
+        var maxX = Math.max(0, window.innerWidth - ROAMER_WIDTH);
+        var maxY = Math.max(0, window.innerHeight - ROAMER_HEIGHT);
+
+        if (x > maxX) {
+          x = maxX;
+          vx = -Math.abs(vx);
+        } else if (x < 0) {
+          x = 0;
+          vx = Math.abs(vx);
+        }
+
+        if (y > maxY) {
+          y = maxY;
+          vy = -Math.abs(vy);
+        } else if (y < 0) {
+          y = 0;
+          vy = Math.abs(vy);
+        }
+      }
+
+      function stepRoamer(timestamp) {
+        if (!roamer || !isRoamerActive()) {
+          rafId = null;
+          lastTime = null;
+          return;
+        }
+
+        if (lastTime === null) {
+          lastTime = timestamp;
+        }
+        var dt = Math.min((timestamp - lastTime) / 1000, 0.05);
+        lastTime = timestamp;
+
+        var maxX = Math.max(0, window.innerWidth - ROAMER_WIDTH);
+        var maxY = Math.max(0, window.innerHeight - ROAMER_HEIGHT);
+
+        flutterPhase += dt * flutterSpeed;
+        var flutterOffset = Math.sin(flutterPhase) * flutterAmp;
+        var tiltDeg = Math.cos(flutterPhase) * tiltAmp;
+        var extraSpinDeg = 0;
+        var moveVx = vx;
+        var moveVy = vy;
+
+        if (maneuver !== null) {
+          maneuverTime += dt;
+          var progress = Math.min(1, maneuverTime / maneuverDuration);
+
+          if (maneuver === "spin") {
+            extraSpinDeg = progress * 360;
+          } else if (maneuver === "zigzag") {
+            moveVx = -vx * 1.15;
+            moveVy = vy + Math.sin(progress * Math.PI * 4) * 140;
+            tiltDeg = Math.sin(progress * Math.PI * 6) * 28;
+          } else if (maneuver === "hop") {
+            flutterOffset += -Math.sin(progress * Math.PI) * 34;
+            tiltDeg = Math.cos(progress * Math.PI * 2) * 18;
+          }
+
+          if (maneuverTime >= maneuverDuration) {
+            maneuver = null;
+            maneuverTime = 0;
+          }
+        }
+
+        x += moveVx * dt;
+        y += moveVy * dt;
+
+        var bounced = false;
+
+        if (x <= 0) {
+          x = 0;
+          vx = Math.abs(vx);
+          bounced = true;
+        } else if (x >= maxX) {
+          x = maxX;
+          vx = -Math.abs(vx);
+          bounced = true;
+        }
+
+        if (y <= 0) {
+          y = 0;
+          vy = Math.abs(vy);
+          bounced = true;
+        } else if (y >= maxY) {
+          y = maxY;
+          vy = -Math.abs(vy);
+          bounced = true;
+        }
+
+        if (bounced) {
+          cycleManeuverOnBounce();
+        }
+
+        var drawY = Math.min(maxY, Math.max(0, y + flutterOffset));
+        var facingScale = moveVx < 0 ? -1 : 1;
+
+        roamer.style.transform =
+          "translate3d(" + x.toFixed(1) + "px, " + drawY.toFixed(1) + "px, 0) " +
+          "scaleX(" + facingScale + ") rotate(" + (tiltDeg + extraSpinDeg).toFixed(1) + "deg)";
+
+        rafId = window.requestAnimationFrame(stepRoamer);
+      }
+
+      function syncRoamer() {
+        if (!roamer) return;
+        var active = isRoamerActive();
+        document.body.classList.toggle("show-mangapunksai", active);
+
+        if (active) {
+          clampToViewport();
+          if (rafId === null) {
+            lastTime = null;
+            rafId = window.requestAnimationFrame(stepRoamer);
+          }
+        } else {
+          resetManeuverState();
+          if (rafId !== null) {
+            window.cancelAnimationFrame(rafId);
+            rafId = null;
+            lastTime = null;
+          }
+        }
+      }
+
+      function setRoamerEnabled(enabled) {
+        roamerEnabled = Boolean(enabled);
+        if (hoverBtn) {
+          hoverBtn.classList.toggle("active", roamerEnabled);
+          hoverBtn.setAttribute("aria-pressed", roamerEnabled ? "true" : "false");
+        }
+        syncRoamer();
+      }
+
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var enabled = document.body.classList.toggle("use-ms-gothic");
+          btn.classList.toggle("active", enabled);
+          btn.setAttribute("aria-pressed", enabled ? "true" : "false");
+          if (enabled) {
+            setRoamerEnabled(true);
+          }
+        });
+      }
+
+      if (hoverBtn) {
+        hoverBtn.addEventListener("click", function () {
+          var nextEnabled = !roamerEnabled;
+
+          if (nextEnabled) {
+            randomizeRoamPath();
+          }
+
+          setRoamerEnabled(nextEnabled);
+        });
+      }
+
+      window.addEventListener("resize", function () {
+        if (isRoamerActive()) {
+          clampToViewport();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
