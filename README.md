@@ -21,7 +21,7 @@ Static archive journal and personal writing repository by Också Stewart (`ockfe
 ## Overview
 
 - `index.html`: Main archive page containing the index and full text of all nine entries, with sidebar navigation linking to `essay.html` and `wino.html`.
-- `essay.html`: Companion page housing *The Nightingale in the Crossfire: How Sentimental Raï Held Algeria Together Through the Black Decade* and its companion listening guide.
+- `essay.html`: Companion essay page housing *The Nightingale in the Crossfire: How Sentimental Raï Held Algeria Together Through the Black Decade* and its companion listening guide.
 - `wino.html`: Companion essay page housing *Static on the Dial: How George Carlin Perfected Stand-Up in 'Son of Wino'*.
 - `assets/background.gif`: Repeating page background texture.
 - `assets/favicon.ico`: Site favicon.
