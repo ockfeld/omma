@@ -376,6 +376,7 @@
     }
 
     .entry-block {
+      scroll-margin-top: 16px;
       margin-bottom: 48px;
       padding-bottom: 32px;
       border-bottom: 1px solid rgba(170, 0, 105, 0.3);
@@ -1222,6 +1223,28 @@ So that I, in turn, may finally love you...</p>
           }
         });
       }
+
+      document.addEventListener("keydown", function (event) {
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
+        var target = event.target;
+        var tag = target && target.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (target && target.isContentEditable)) {
+          return;
+        }
+
+        if (/^[1-9]$/.test(event.key)) {
+          var targetId = "entry-0" + event.key;
+          var entryEl = document.getElementById(targetId);
+          if (entryEl) {
+            entryEl.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
+            if (window.history && window.history.replaceState) {
+              window.history.replaceState(null, "", "#" + targetId);
+            } else {
+              window.location.hash = targetId;
+            }
+          }
+        }
+      });
 
       window.addEventListener("resize", function () {
         if (isRoamerActive()) {
