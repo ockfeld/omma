@@ -645,6 +645,31 @@
       var hoverBtn = document.getElementById("hover-toggle");
       var roamer = document.getElementById("mangapunksai-roamer");
 
+      var STORAGE_KEYS = {
+        gothic: "omma_ms_gothic",
+        roamer: "omma_roamer_enabled"
+      };
+
+      function readSavedBool(key) {
+        try {
+          var raw = window.localStorage.getItem(key);
+          if (raw === "1" || raw === "true") return true;
+          if (raw === "0" || raw === "false") return false;
+        } catch (err) {
+          // Ignore storage errors (private mode / restricted contexts)
+        }
+        return null;
+      }
+
+      function writeSavedBool(key, value) {
+        try {
+          window.localStorage.setItem(key, value ? "1" : "0");
+        } catch (err) {
+          // Ignore storage errors
+        }
+      }
+
+      var gothicEnabled = false;
       var roamerEnabled = false;
 
       var ROAMER_WIDTH = 25;
@@ -837,37 +862,81 @@
         }
       }
 
-      function setRoamerEnabled(enabled) {
-        roamerEnabled = Boolean(enabled);
+      function setGothicEnabled(enabled, options) {
+        var opts = options || {};
+        gothicEnabled = Boolean(enabled);
+        document.body.classList.toggle("use-ms-gothic", gothicEnabled);
+
+        if (btn) {
+          btn.classList.toggle("active", gothicEnabled);
+          btn.setAttribute("aria-pressed", gothicEnabled ? "true" : "false");
+        }
+
+        if (opts.persist !== false) {
+          writeSavedBool(STORAGE_KEYS.gothic, gothicEnabled);
+        }
+      }
+
+      function setRoamerEnabled(enabled, options) {
+        var opts = options || {};
+        var nextEnabled = Boolean(enabled);
+        var wasEnabled = roamerEnabled;
+
+        roamerEnabled = nextEnabled;
+
+        if (roamerEnabled && !wasEnabled && opts.randomize !== false) {
+          randomizeRoamPath();
+        }
+
         if (hoverBtn) {
           hoverBtn.classList.toggle("active", roamerEnabled);
           hoverBtn.setAttribute("aria-pressed", roamerEnabled ? "true" : "false");
         }
+
+        if (opts.persist !== false) {
+          writeSavedBool(STORAGE_KEYS.roamer, roamerEnabled);
+        }
+
         syncRoamer();
+      }
+
+      function applyStoredPreferences() {
+        var savedGothic = readSavedBool(STORAGE_KEYS.gothic);
+        var savedRoamer = readSavedBool(STORAGE_KEYS.roamer);
+
+        setGothicEnabled(savedGothic === true, { persist: false });
+
+        if (savedRoamer !== null) {
+          setRoamerEnabled(savedRoamer, { persist: false, randomize: true });
+        } else {
+          setRoamerEnabled(false, { persist: false, randomize: false });
+        }
       }
 
       if (btn) {
         btn.addEventListener("click", function () {
-          var enabled = document.body.classList.toggle("use-ms-gothic");
-          btn.classList.toggle("active", enabled);
-          btn.setAttribute("aria-pressed", enabled ? "true" : "false");
-          if (enabled) {
-            setRoamerEnabled(true);
+          var nextGothic = !gothicEnabled;
+          setGothicEnabled(nextGothic, { persist: true });
+
+          // Keep previous convenience when turning MS Gothic on if roamer was never explicitly set
+          if (nextGothic && readSavedBool(STORAGE_KEYS.roamer) === null) {
+            setRoamerEnabled(true, { persist: true, randomize: true });
           }
         });
       }
 
       if (hoverBtn) {
         hoverBtn.addEventListener("click", function () {
-          var nextEnabled = !roamerEnabled;
-
-          if (nextEnabled) {
-            randomizeRoamPath();
-          }
-
-          setRoamerEnabled(nextEnabled);
+          var nextRoamer = !roamerEnabled;
+          setRoamerEnabled(nextRoamer, { persist: true, randomize: true });
         });
       }
+
+      applyStoredPreferences();
+
+      window.addEventListener("pageshow", function () {
+        applyStoredPreferences();
+      });
 
       window.addEventListener("resize", function () {
         if (isRoamerActive()) {
